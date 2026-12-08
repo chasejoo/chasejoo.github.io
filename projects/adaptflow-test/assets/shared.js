@@ -80,11 +80,11 @@
       addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
     }
 
-    // --- scroll reveal for elements with class "reveal" (and chart row groups, class "reveal-rows");
+    // --- scroll reveal for elements with class "reveal";
     //     skipped for screenshots and reduced motion. An element starts once a clear part of it is on screen
     //     (40% of its height, or a quarter of the window for tall ones), so that the motion is actually seen;
     //     what already lies above the window is shown at once.
-    var rev = doc.querySelectorAll(".reveal, .reveal-rows");
+    var rev = doc.querySelectorAll(".reveal");
     var calm = STATIC || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (rev.length && !calm) {
       root.classList.add("has-reveal"); window.__reveal = true;
@@ -97,6 +97,13 @@
         });
       }, { threshold: steps });
       rev.forEach(function (el) { io2.observe(el); });
+      // chart rows with class "race" start once the whole row is on screen, a little above the lower edge
+      var io3 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.intersectionRatio >= 0.95 || en.boundingClientRect.bottom < 0) { en.target.classList.add("is-in"); io3.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 1 });
+      doc.querySelectorAll(".race").forEach(function (el) { io3.observe(el); });
     }
 
     // --- header that changes once the page is scrolled: <header data-sticky>
