@@ -16,6 +16,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script defer src="assets/shared.js"></script>
 <script defer src="assets/page.js"></script>
+<script>(function () { var r = document.documentElement; if (/[?&]static\b/.test(location.search) || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { return; } r.classList.add("has-reveal"); addEventListener("load", function () { setTimeout(function () { if (!window.__reveal) { r.classList.remove("has-reveal"); } }, 2500); }); })();</script>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
@@ -39,18 +40,28 @@
 <main>
 <!-- ============================================================ hero -->
 <section class="hero" id="top">
-  <div class="hero-wall hero-wall-clips" style="--rows: 3">
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-humanoidmaze-large-navigate-t3.jpg" data-src="assets/video/h-humanoidmaze-large-navigate-t3.mp4" aria-label="AdaptFlow policy on humanoidmaze-large-navigate-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-cube-double-play-t1.jpg" data-src="assets/video/h-cube-double-play-t1.mp4" aria-label="AdaptFlow policy on cube-double-play-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-antmaze-giant-navigate-t2.jpg" data-src="assets/video/h-antmaze-giant-navigate-t2.mp4" aria-label="AdaptFlow policy on antmaze-giant-navigate-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-puzzle-4x4-play-t1.jpg" data-src="assets/video/h-puzzle-4x4-play-t1.mp4" aria-label="AdaptFlow policy on puzzle-4x4-play-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-scene-play-t1.jpg" data-src="assets/video/h-scene-play-t1.mp4" aria-label="AdaptFlow policy on scene-play-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-humanoidmaze-large-navigate-t4.jpg" data-src="assets/video/h-humanoidmaze-large-navigate-t4.mp4" aria-label="AdaptFlow policy on humanoidmaze-large-navigate-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-cube-double-play-t2.jpg" data-src="assets/video/h-cube-double-play-t2.mp4" aria-label="AdaptFlow policy on cube-double-play-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-antmaze-giant-navigate-t3.jpg" data-src="assets/video/h-antmaze-giant-navigate-t3.mp4" aria-label="AdaptFlow policy on antmaze-giant-navigate-v0"></video>
-    <video class="clip " muted loop playsinline preload="none" width="320" height="320" poster="assets/video/h-puzzle-4x4-play-t2.jpg" data-src="assets/video/h-puzzle-4x4-play-t2.mp4" aria-label="AdaptFlow policy on puzzle-4x4-play-v0"></video>
+  <div class="hero-wall" aria-hidden="true">
+    <img src="assets/img/envs/antmaze-giant.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/cube-single.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/humanoidmaze-large.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/puzzle-3x3.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/scene.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/pointmaze-medium.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/cube-double.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/antsoccer-arena.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/antmaze-large.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/puzzle-4x4.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/humanoidmaze-giant.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/cube-triple.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/puzzle-4x5.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/antmaze-teleport.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/cube-quadruple.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/pointmaze-large.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/humanoidmaze-medium.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/puzzle-4x6.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/antsoccer-medium.webp" alt="" width="512" height="512">
+    <img src="assets/img/envs/antmaze-medium.webp" alt="" width="512" height="512">
   </div>
-  <p class="hero-wall-cap"><a href="#rollouts">AdaptFlow policies on OGBench tasks</a></p>
   <div class="hero-in">
     <div class="hero-text">
       <p class="venue">NeurIPS 2026</p>
@@ -69,7 +80,7 @@
 <!-- ============================================================ overview -->
 <section class="band band-light band-overview" id="overview">
   <div class="wrap">
-    <div class="overview">
+    <div class="overview reveal">
       <p class="label">Overview</p>
       <p class="overview-text"><span class="ov-ctx">Offline goal-conditioned reinforcement learning (GCRL) aims to learn a single policy that adapts its behavior to arbitrary goals from a fixed dataset, making how to inject goal information into the policy network a central design question.</span> <span>We propose <em>State-Anchored Goal Conditioning (SAGC)</em>, a modulation-based goal conditioning mechanism that derives its scale and shift parameters jointly from state and goal representations in a learned latent space.</span> <span>We further introduce <em>AdaptFlow</em>, an offline GCRL framework that instantiates SAGC within an expressive conditional flow policy.</span> <span>With SAGC at its core, AdaptFlow outperforms or matches all baselines on 23 of 27 OGBench tasks.</span> </p>
     </div>
@@ -84,12 +95,12 @@
       <p>Unlike conventional conditioning signals (e.g., class labels), goals in our setting are sampled from the state space and used to guide action generation as the state evolves throughout an episode.</p>
     </div>
     <div class="wide cards2">
-      <article class="card">
+      <article class="card reveal" style="--d: 0ms">
         <p class="card-id">C1</p>
         <h3>Goals can contain task-irrelevant information.</h3>
         <p>This motivates learning structured latent representations that encode task-relevant information and state–goal relationships.</p>
       </article>
-      <article class="card">
+      <article class="card reveal" style="--d: 110ms">
         <p class="card-id">C2</p>
         <h3>The decision-relevant context of a fixed goal shifts as the state evolves.</h3>
         <p>When the modulation parameters are derived from <span class="math">\(g\)</span> alone, the resulting scale and shift operations remain unchanged as <span class="math">\(s\)</span> evolves, which may make context-dependent behavior harder to learn.</p>
@@ -100,22 +111,22 @@
     </div>
     <figure class="wide fig fig-diag">
       <div class="diag">
-        <div class="diag-panel">
+        <div class="diag-panel reveal" style="--d: 0ms">
           <img src="assets/img/diagnosis1.svg" alt="Optimal actions used as behavioral cloning targets." width="159" height="159">
           <p class="diag-label"><span class="tag">(a)</span> Optimal actions</p>
         </div>
-        <div class="diag-panel">
+        <div class="diag-panel reveal" style="--d: 110ms">
           <img src="assets/img/diagnosis2.svg" alt="Deriving the modulation parameters from g alone yields a suboptimal action field." width="159" height="159">
           <p class="diag-label"><span class="tag">(b)</span> Modulation using <span class="math">\(g\)</span> only</p>
         </div>
-        <div class="diag-panel">
+        <div class="diag-panel reveal" style="--d: 220ms">
           <img src="assets/img/diagnosis3.svg" alt="Deriving the parameters jointly from s and g instead yields an action field closer to the optimal one." width="159" height="159">
           <p class="diag-label"><span class="tag">(c)</span> Modulation using both <span class="math">\(s\)</span> and <span class="math">\(g\)</span></p>
         </div>
       </div>
       <figcaption>Arrows show actions at sampled states&nbsp;<span class="math">\(s\)</span> for a fixed goal&nbsp;<span class="nw"><span class="math">\(g\)</span>,</span> marked by the red star.</figcaption>
     </figure>
-    <blockquote class="wide principle">
+    <blockquote class="wide principle reveal">
       <p class="label">Design principle</p>
       <p class="principle-text"><em>adapt feature modulation to the evolving state–goal relationship at each control step</em> by deriving its parameters jointly from state and goal.</p>
     </blockquote>
@@ -131,12 +142,12 @@
     </div>
     <figure class="wide fig">
       <div class="pair">
-        <div class="pair-a"><img src="assets/img/InContext.svg" alt="Diagram of in-context goal conditioning: the state s and the goal representation psi(g) both enter the policy backbone at its input." width="147" height="186"><p class="pair-label"><span class="tag">(a)</span> In-context goal conditioning</p></div>
-        <div class="pair-b"><img src="assets/img/SAGC.svg" alt="Diagram of State-Anchored Goal Conditioning: the modulation generator derives scale and shift parameters from the state and goal representations and modulates the features of the policy backbone." width="386" height="186"><p class="pair-label"><span class="tag">(b)</span> State-Anchored Goal Conditioning</p></div>
+        <div class="pair-a reveal"><img src="assets/img/InContext.svg" alt="Diagram of in-context goal conditioning: the state s and the goal representation psi(g) both enter the policy backbone at its input." width="147" height="186"><p class="pair-label"><span class="tag">(a)</span> In-context goal conditioning</p></div>
+        <div class="pair-b reveal" style="--d: 130ms"><img src="assets/img/SAGC.svg" alt="Diagram of State-Anchored Goal Conditioning: the modulation generator derives scale and shift parameters from the state and goal representations and modulates the features of the policy backbone." width="386" height="186"><p class="pair-label"><span class="tag">(b)</span> State-Anchored Goal Conditioning</p></div>
       </div>
     </figure>
     <div class="col prose">
-      <div class="formula">
+      <div class="formula reveal">
         <p>Let <span class="math">\(\phi\)</span> and <span class="math">\(\psi\)</span> denote the learned state and goal encoders, respectively, and let <span class="math">\(h \in \mathbb{R}^d\)</span> denote the embedding of a policy input&nbsp;<span class="math">\(x\)</span> (e.g., state&nbsp;<span class="math">\(s\)</span> or flow sample&nbsp;<span class="nw"><span class="math">\(x_t\)</span>).</span> The modulation generator&nbsp;<span class="math">\(G_\mathrm{mod}\)</span> derives modulation parameters&nbsp;<span class="math">\(\alpha, \beta \in \mathbb{R}^d\)</span> jointly from <span class="math">\(\phi(s)\)</span> and <span class="nw"><span class="math">\(\psi(g)\)</span>.</span> The normalized embedding is scaled by <span class="math">\(1 + \alpha\)</span> and shifted by <span class="math">\(\beta\)</span> element-wise to obtain the modulated feature&nbsp;<span class="nw"><span class="math">\(\tilde{h}\)</span>:</span></p>
         <div class="eq">\[\begin{aligned}(\alpha, \beta) &amp;= G_\mathrm{mod}(\phi(s), \psi(g)), \\ \tilde{h} &amp;= (1 + \alpha) \odot \operatorname{LayerNorm}(h) + \beta.\end{aligned}\]</div>
       </div>
@@ -153,13 +164,13 @@
       <h2>AdaptFlow</h2>
       <p class="lead">We now introduce <strong>AdaptFlow</strong>, an offline GCRL framework that instantiates SAGC by combining value-aware representation learning with an expressive conditional flow policy.</p>
     </div>
-    <figure class="wide fig fig-card">
+    <figure class="wide fig fig-card reveal">
       <img src="assets/img/AdaptFlow.svg" alt="Architecture of the conditional flow policy in AdaptFlow: the flow sample, state, goal and flow time enter the network; the modulation generator produces scale and shift parameters that modulate the embedded flow sample before the policy backbone predicts the vector field." width="543" height="261">
       <figcaption>Architecture of the conditional flow policy in AdaptFlow.</figcaption>
     </figure>
     <div class="col prose">
       <p>To predict the vector field&nbsp;<span class="math">\(v_\theta\)</span> at flow time&nbsp;<span class="nw"><span class="math">\(t\)</span>,</span> AdaptFlow embeds the current flow sample&nbsp;<span class="math">\(x_t\)</span> as <span class="math">\(h\)</span> and applies state-anchored modulation to this embedding.</p>
-      <div class="formula formula-plain">
+      <div class="formula formula-plain reveal">
         <div class="eq">\[\begin{aligned}(\alpha, \beta) &amp;= G_\mathrm{mod}(\bar{\phi}(s), \bar{\psi}(g), t), \\ \tilde{h} &amp;= (1 + \alpha) \odot \operatorname{LayerNorm}(h) + \beta, \\ v_\theta(x_t, s, g, t) &amp;= f_\theta([\tilde{h}; s_\mathrm{emb}]),\end{aligned}\]</div>
       </div>
       <p>where <span class="math">\(f_\theta\)</span> denotes the policy backbone (i.e., an MLP) for vector field prediction and <span class="math">\(s_\mathrm{emb}\)</span> denotes the normalized embedding of the raw state&nbsp;<span class="nw"><span class="math">\(s\)</span>.</span> Here, the direct state input&nbsp;<span class="math">\(s_\mathrm{emb}\)</span> provides the policy backbone with fine-grained state information for high-fidelity vector field prediction.</p>
@@ -167,9 +178,9 @@
       <p>AdaptFlow is trained using batches&nbsp;<span class="math">\(\{(s, a, g, s')\} \sim \mathcal{D}\)</span> with three objectives, all optimized jointly.</p>
     </div>
     <ol class="wide steps">
-      <li><span class="steps-n" aria-hidden="true">i</span><h4>Value-aware representation learning</h4><p>AdaptFlow jointly learns the encoders <span class="math">\(\phi\)</span> and <span class="math">\(\psi\)</span> by bootstrapping a goal-conditioned value function&nbsp;<span class="math">\(V(\phi(s), \psi(g))\)</span>.</p></li>
-      <li><span class="steps-n" aria-hidden="true">ii</span><h4>Distillation into the critic</h4><p>To align the critic with the goal-conditioned value function learned through representation learning, we distill the goal-conditioned value function into the critic.</p></li>
-      <li><span class="steps-n" aria-hidden="true">iii</span><h4>Policy learning with flow matching</h4><p>We employ the conditional flow policy&nbsp;<span class="math">\(\pi_\theta\)</span> and a one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> induced by a learned one-step generator&nbsp;<span class="math">\(\mu_\omega\)</span>. The one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> is trained by distillation from <span class="math">\(\pi_\theta\)</span> along with <span class="nw"><span class="math">\(Q\)</span>-value</span> maximization. At inference time, we use the one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> to generate actions in a single forward pass.</p></li>
+      <li class="reveal" style="--d: 0ms"><span class="steps-n" aria-hidden="true">i</span><h4>Value-aware representation learning</h4><p>AdaptFlow jointly learns the encoders <span class="math">\(\phi\)</span> and <span class="math">\(\psi\)</span> by bootstrapping a goal-conditioned value function&nbsp;<span class="math">\(V(\phi(s), \psi(g))\)</span>.</p></li>
+      <li class="reveal" style="--d: 90ms"><span class="steps-n" aria-hidden="true">ii</span><h4>Distillation into the critic</h4><p>To align the critic with the goal-conditioned value function learned through representation learning, we distill the goal-conditioned value function into the critic.</p></li>
+      <li class="reveal" style="--d: 180ms"><span class="steps-n" aria-hidden="true">iii</span><h4>Policy learning with flow matching</h4><p>We employ the conditional flow policy&nbsp;<span class="math">\(\pi_\theta\)</span> and a one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> induced by a learned one-step generator&nbsp;<span class="math">\(\mu_\omega\)</span>. The one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> is trained by distillation from <span class="math">\(\pi_\theta\)</span> along with <span class="nw"><span class="math">\(Q\)</span>-value</span> maximization. At inference time, we use the one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> to generate actions in a single forward pass.</p></li>
     </ol>
   </div>
 </section>
@@ -183,19 +194,19 @@
     </div>
     <figure class="rollouts" id="rollouts">
       <div class="rollouts-row">
-        <div class="roll" style="--ar: 1.0">
+        <div class="roll reveal" style="--ar: 1.0; --d: 0ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-cube-double-play.jpg" data-src="assets/video/g-cube-double-play.mp4" aria-label="AdaptFlow policy on cube-double-play-v0"></video>
 <span class="roll-goal"><img src="assets/video/g-cube-double-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
           <p class="roll-name"><code>cube-double-play-v0</code></p>
         </div>
-        <div class="roll" style="--ar: 1.0">
+        <div class="roll reveal" style="--ar: 1.0; --d: 110ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-scene-play.jpg" data-src="assets/video/g-scene-play.mp4" aria-label="AdaptFlow policy on scene-play-v0"></video>
 <span class="roll-goal"><img src="assets/video/g-scene-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
           <p class="roll-name"><code>scene-play-v0</code><span class="roll-speed">4&times; speed</span></p>
         </div>
-        <div class="roll" style="--ar: 1.0">
+        <div class="roll reveal" style="--ar: 1.0; --d: 220ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-puzzle-4x4-play.jpg" data-src="assets/video/g-puzzle-4x4-play.mp4" aria-label="AdaptFlow policy on puzzle-4x4-play-v0"></video>
 <span class="roll-goal"><img src="assets/video/g-puzzle-4x4-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
@@ -203,13 +214,13 @@
         </div>
       </div>
       <div class="rollouts-row">
-        <div class="roll is-wide" style="--ar: 1.3974">
+        <div class="roll reveal is-wide" style="--ar: 1.3974; --d: 0ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="640" height="458" poster="assets/video/g-humanoidmaze-large-navigate.jpg" data-src="assets/video/g-humanoidmaze-large-navigate.mp4" aria-label="AdaptFlow policy on humanoidmaze-large-navigate-v0"></video>
           </div>
           <p class="roll-name"><code>humanoidmaze-large-navigate-v0</code><span class="roll-speed">5&times; speed</span></p>
         </div>
-        <div class="roll is-wide" style="--ar: 1.3793">
+        <div class="roll reveal is-wide" style="--ar: 1.3793; --d: 110ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="640" height="464" poster="assets/video/g-antmaze-giant-navigate.jpg" data-src="assets/video/g-antmaze-giant-navigate.mp4" aria-label="AdaptFlow policy on antmaze-giant-navigate-v0"></video>
           </div>
@@ -227,7 +238,7 @@
       <h3 class="h-sub">Evaluation of SAGC</h3>
       <p>We evaluate SAGC on 13 locomotion and manipulation tasks in OGBench, using GCIVL as the base algorithm and applying SAGC only to the policy network. To examine whether the benefit of SAGC holds across different representation learning objectives, we compare SAGC with in-context goal conditioning using three objectives: TRA, <span class="nw">BYOL-<span class="math">\(\gamma\)</span>,</span> and dual goal representations.</p>
     </div>
-    <div class="wide panel panel-viz" data-vt-wrap="sagc">
+    <div class="wide panel panel-viz reveal" data-vt-wrap="sagc">
       <div class="vt-tabs" role="group" aria-label="Show the SAGC evaluation as a chart or as a table"><button type="button" class="tab is-on" aria-pressed="true" data-vt="sagc" data-pane="chart">Chart</button><button type="button" class="tab" aria-pressed="false" data-vt="sagc" data-pane="table">Table</button></div>
       <div data-vt-pane="chart">
         <figure class="viz viz-bells" style="--max:100">
@@ -240,7 +251,7 @@
 <div class="matrix-scroll" tabindex="0" role="region" aria-label="Chart: success rates with in-context goal conditioning and with SAGC">
 <div class="matrix bells" style="--cols:3">
 <div class="m-row m-head" aria-hidden="true"><span class="m-label"></span><div class="m-cell"><b class="m-col">TRA</b><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:50">50</span><span style="--x:100">100</span></div></div><div class="m-cell"><b class="m-col">BYOL-<span class="math">\(\gamma\)</span></b><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:50">50</span><span style="--x:100">100</span></div></div><div class="m-cell"><b class="m-col">Dual</b><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:50">50</span><span style="--x:100">100</span></div></div></div>
-<div class="m-row" tabindex="0" role="img" aria-label="pointmaze-medium-navigate-v0: TRA in-context 3, SAGC 58; BYOL-γ in-context 37, SAGC 59; Dual in-context 76, SAGC 64" data-tip="{&quot;t&quot;:&quot;pointmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;78 ± 8&quot;,0],[&quot;TRA · in-context&quot;,&quot;3 ± 6&quot;,0],[&quot;TRA · SAGC&quot;,&quot;58 ± 6&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;37 ± 7&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;59 ± 4&quot;,1],[&quot;Dual · in-context&quot;,&quot;76 ± 7&quot;,0],[&quot;Dual · SAGC&quot;,&quot;64 ± 3&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="pointmaze-medium-navigate-v0: TRA in-context 3, SAGC 58; BYOL-γ in-context 37, SAGC 59; Dual in-context 76, SAGC 64" data-tip="{&quot;t&quot;:&quot;pointmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;78 ± 8&quot;,0],[&quot;TRA · in-context&quot;,&quot;3 ± 6&quot;,0],[&quot;TRA · SAGC&quot;,&quot;58 ± 6&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;37 ± 7&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;59 ± 4&quot;,1],[&quot;Dual · in-context&quot;,&quot;76 ± 7&quot;,0],[&quot;Dual · SAGC&quot;,&quot;64 ± 3&quot;,1]]}" style="--i:0">
 <span class="m-label"><code>pointmaze-medium-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:3;--b:58"></i><i class="tick" style="--v:78"></i><i class="pt pt-ring" style="--v:3"></i><i class="pt pt-accent" style="--v:58"></i>
@@ -252,7 +263,7 @@
 <i class="bell-stem" style="--a:64;--b:76"></i><i class="tick" style="--v:78"></i><i class="pt pt-ring" style="--v:76"></i><i class="pt pt-accent" style="--v:64"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="pointmaze-large-navigate-v0: TRA in-context 1, SAGC 27; BYOL-γ in-context 22, SAGC 40; Dual in-context 46, SAGC 24" data-tip="{&quot;t&quot;:&quot;pointmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;52 ± 6&quot;,0],[&quot;TRA · in-context&quot;,&quot;1 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;27 ± 6&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;22 ± 12&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;40 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;46 ± 6&quot;,0],[&quot;Dual · SAGC&quot;,&quot;24 ± 5&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="pointmaze-large-navigate-v0: TRA in-context 1, SAGC 27; BYOL-γ in-context 22, SAGC 40; Dual in-context 46, SAGC 24" data-tip="{&quot;t&quot;:&quot;pointmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;52 ± 6&quot;,0],[&quot;TRA · in-context&quot;,&quot;1 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;27 ± 6&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;22 ± 12&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;40 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;46 ± 6&quot;,0],[&quot;Dual · SAGC&quot;,&quot;24 ± 5&quot;,1]]}" style="--i:1">
 <span class="m-label"><code>pointmaze-large-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:1;--b:27"></i><i class="tick" style="--v:52"></i><i class="pt pt-ring" style="--v:1"></i><i class="pt pt-accent" style="--v:27"></i>
@@ -264,7 +275,7 @@
 <i class="bell-stem" style="--a:24;--b:46"></i><i class="tick" style="--v:52"></i><i class="pt pt-ring" style="--v:46"></i><i class="pt pt-accent" style="--v:24"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="antmaze-medium-navigate-v0: TRA in-context 22, SAGC 86; BYOL-γ in-context 39, SAGC 69; Dual in-context 75, SAGC 83" data-tip="{&quot;t&quot;:&quot;antmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;71 ± 4&quot;,0],[&quot;TRA · in-context&quot;,&quot;22 ± 15&quot;,0],[&quot;TRA · SAGC&quot;,&quot;86 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;39 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;69 ± 5&quot;,1],[&quot;Dual · in-context&quot;,&quot;75 ± 4&quot;,0],[&quot;Dual · SAGC&quot;,&quot;83 ± 4&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="antmaze-medium-navigate-v0: TRA in-context 22, SAGC 86; BYOL-γ in-context 39, SAGC 69; Dual in-context 75, SAGC 83" data-tip="{&quot;t&quot;:&quot;antmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;71 ± 4&quot;,0],[&quot;TRA · in-context&quot;,&quot;22 ± 15&quot;,0],[&quot;TRA · SAGC&quot;,&quot;86 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;39 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;69 ± 5&quot;,1],[&quot;Dual · in-context&quot;,&quot;75 ± 4&quot;,0],[&quot;Dual · SAGC&quot;,&quot;83 ± 4&quot;,1]]}" style="--i:2">
 <span class="m-label"><code>antmaze-medium-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:22;--b:86"></i><i class="tick" style="--v:71"></i><i class="pt pt-ring" style="--v:22"></i><i class="pt pt-accent" style="--v:86"></i>
@@ -276,7 +287,7 @@
 <i class="bell-stem" style="--a:75;--b:83"></i><i class="tick" style="--v:71"></i><i class="pt pt-ring" style="--v:75"></i><i class="pt pt-accent" style="--v:83"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="antmaze-large-navigate-v0: TRA in-context 22, SAGC 75; BYOL-γ in-context 11, SAGC 46; Dual in-context 28, SAGC 78" data-tip="{&quot;t&quot;:&quot;antmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;16 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;22 ± 12&quot;,0],[&quot;TRA · SAGC&quot;,&quot;75 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;11 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;46 ± 8&quot;,1],[&quot;Dual · in-context&quot;,&quot;28 ± 11&quot;,0],[&quot;Dual · SAGC&quot;,&quot;78 ± 4&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="antmaze-large-navigate-v0: TRA in-context 22, SAGC 75; BYOL-γ in-context 11, SAGC 46; Dual in-context 28, SAGC 78" data-tip="{&quot;t&quot;:&quot;antmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;16 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;22 ± 12&quot;,0],[&quot;TRA · SAGC&quot;,&quot;75 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;11 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;46 ± 8&quot;,1],[&quot;Dual · in-context&quot;,&quot;28 ± 11&quot;,0],[&quot;Dual · SAGC&quot;,&quot;78 ± 4&quot;,1]]}" style="--i:3">
 <span class="m-label"><code>antmaze-large-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:22;--b:75"></i><i class="tick" style="--v:16"></i><i class="pt pt-ring" style="--v:22"></i><i class="pt pt-accent" style="--v:75"></i>
@@ -288,7 +299,7 @@
 <i class="bell-stem" style="--a:28;--b:78"></i><i class="tick" style="--v:16"></i><i class="pt pt-ring" style="--v:28"></i><i class="pt pt-accent" style="--v:78"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="antmaze-giant-navigate-v0: TRA in-context 0, SAGC 8; BYOL-γ in-context 0, SAGC 4; Dual in-context 0, SAGC 14" data-tip="{&quot;t&quot;:&quot;antmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;TRA · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;TRA · SAGC&quot;,&quot;8 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;4 ± 2&quot;,1],[&quot;Dual · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;Dual · SAGC&quot;,&quot;14 ± 2&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="antmaze-giant-navigate-v0: TRA in-context 0, SAGC 8; BYOL-γ in-context 0, SAGC 4; Dual in-context 0, SAGC 14" data-tip="{&quot;t&quot;:&quot;antmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;TRA · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;TRA · SAGC&quot;,&quot;8 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;4 ± 2&quot;,1],[&quot;Dual · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;Dual · SAGC&quot;,&quot;14 ± 2&quot;,1]]}" style="--i:4">
 <span class="m-label"><code>antmaze-giant-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:0;--b:8"></i><i class="tick" style="--v:0"></i><i class="pt pt-ring" style="--v:0"></i><i class="pt pt-accent" style="--v:8"></i>
@@ -300,7 +311,7 @@
 <i class="bell-stem" style="--a:0;--b:14"></i><i class="tick" style="--v:0"></i><i class="pt pt-ring" style="--v:0"></i><i class="pt pt-accent" style="--v:14"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-navigate-v0: TRA in-context 21, SAGC 57; BYOL-γ in-context 18, SAGC 70; Dual in-context 29, SAGC 73" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;27 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;21 ± 3&quot;,0],[&quot;TRA · SAGC&quot;,&quot;57 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;18 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;70 ± 7&quot;,1],[&quot;Dual · in-context&quot;,&quot;29 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;73 ± 2&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-navigate-v0: TRA in-context 21, SAGC 57; BYOL-γ in-context 18, SAGC 70; Dual in-context 29, SAGC 73" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;27 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;21 ± 3&quot;,0],[&quot;TRA · SAGC&quot;,&quot;57 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;18 ± 5&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;70 ± 7&quot;,1],[&quot;Dual · in-context&quot;,&quot;29 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;73 ± 2&quot;,1]]}" style="--i:5">
 <span class="m-label"><code>humanoidmaze-medium-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:21;--b:57"></i><i class="tick" style="--v:27"></i><i class="pt pt-ring" style="--v:21"></i><i class="pt pt-accent" style="--v:57"></i>
@@ -312,7 +323,7 @@
 <i class="bell-stem" style="--a:29;--b:73"></i><i class="tick" style="--v:27"></i><i class="pt pt-ring" style="--v:29"></i><i class="pt pt-accent" style="--v:73"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="humanoidmaze-large-navigate-v0: TRA in-context 2, SAGC 43; BYOL-γ in-context 2, SAGC 47; Dual in-context 3, SAGC 35" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;3 ± 0&quot;,0],[&quot;TRA · in-context&quot;,&quot;2 ± 1&quot;,0],[&quot;TRA · SAGC&quot;,&quot;43 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;2 ± 1&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;47 ± 6&quot;,1],[&quot;Dual · in-context&quot;,&quot;3 ± 2&quot;,0],[&quot;Dual · SAGC&quot;,&quot;35 ± 4&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="humanoidmaze-large-navigate-v0: TRA in-context 2, SAGC 43; BYOL-γ in-context 2, SAGC 47; Dual in-context 3, SAGC 35" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;3 ± 0&quot;,0],[&quot;TRA · in-context&quot;,&quot;2 ± 1&quot;,0],[&quot;TRA · SAGC&quot;,&quot;43 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;2 ± 1&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;47 ± 6&quot;,1],[&quot;Dual · in-context&quot;,&quot;3 ± 2&quot;,0],[&quot;Dual · SAGC&quot;,&quot;35 ± 4&quot;,1]]}" style="--i:6">
 <span class="m-label"><code>humanoidmaze-large-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:2;--b:43"></i><i class="tick" style="--v:3"></i><i class="pt pt-ring" style="--v:2"></i><i class="pt pt-accent" style="--v:43"></i>
@@ -324,7 +335,7 @@
 <i class="bell-stem" style="--a:3;--b:35"></i><i class="tick" style="--v:3"></i><i class="pt pt-ring" style="--v:3"></i><i class="pt pt-accent" style="--v:35"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="antsoccer-arena-navigate-v0: TRA in-context 8, SAGC 13; BYOL-γ in-context 11, SAGC 40; Dual in-context 31, SAGC 47" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;47 ± 4&quot;,0],[&quot;TRA · in-context&quot;,&quot;8 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;13 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;11 ± 4&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;40 ± 6&quot;,1],[&quot;Dual · in-context&quot;,&quot;31 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;47 ± 2&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="antsoccer-arena-navigate-v0: TRA in-context 8, SAGC 13; BYOL-γ in-context 11, SAGC 40; Dual in-context 31, SAGC 47" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-navigate-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;47 ± 4&quot;,0],[&quot;TRA · in-context&quot;,&quot;8 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;13 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;11 ± 4&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;40 ± 6&quot;,1],[&quot;Dual · in-context&quot;,&quot;31 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;47 ± 2&quot;,1]]}" style="--i:7">
 <span class="m-label"><code>antsoccer-arena-navigate</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:8;--b:13"></i><i class="tick" style="--v:47"></i><i class="pt pt-ring" style="--v:8"></i><i class="pt pt-accent" style="--v:13"></i>
@@ -336,7 +347,7 @@
 <i class="bell-stem" style="--a:31;--b:47"></i><i class="tick" style="--v:47"></i><i class="pt pt-ring" style="--v:31"></i><i class="pt pt-accent" style="--v:47"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="cube-single-play-v0: TRA in-context 40, SAGC 50; BYOL-γ in-context 51, SAGC 18; Dual in-context 89, SAGC 94" data-tip="{&quot;t&quot;:&quot;cube-single-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;52 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;40 ± 5&quot;,0],[&quot;TRA · SAGC&quot;,&quot;50 ± 5&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;51 ± 11&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;18 ± 5&quot;,1],[&quot;Dual · in-context&quot;,&quot;89 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;94 ± 1&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="cube-single-play-v0: TRA in-context 40, SAGC 50; BYOL-γ in-context 51, SAGC 18; Dual in-context 89, SAGC 94" data-tip="{&quot;t&quot;:&quot;cube-single-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;52 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;40 ± 5&quot;,0],[&quot;TRA · SAGC&quot;,&quot;50 ± 5&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;51 ± 11&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;18 ± 5&quot;,1],[&quot;Dual · in-context&quot;,&quot;89 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;94 ± 1&quot;,1]]}" style="--i:8">
 <span class="m-label"><code>cube-single-play</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:40;--b:50"></i><i class="tick" style="--v:52"></i><i class="pt pt-ring" style="--v:40"></i><i class="pt pt-accent" style="--v:50"></i>
@@ -348,7 +359,7 @@
 <i class="bell-stem" style="--a:89;--b:94"></i><i class="tick" style="--v:52"></i><i class="pt pt-ring" style="--v:89"></i><i class="pt pt-accent" style="--v:94"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="cube-double-play-v0: TRA in-context 7, SAGC 5; BYOL-γ in-context 6, SAGC 6; Dual in-context 60, SAGC 59" data-tip="{&quot;t&quot;:&quot;cube-double-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;35 ± 5&quot;,0],[&quot;TRA · in-context&quot;,&quot;7 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;5 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;6 ± 4&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;6 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;60 ± 4&quot;,0],[&quot;Dual · SAGC&quot;,&quot;59 ± 4&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="cube-double-play-v0: TRA in-context 7, SAGC 5; BYOL-γ in-context 6, SAGC 6; Dual in-context 60, SAGC 59" data-tip="{&quot;t&quot;:&quot;cube-double-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;35 ± 5&quot;,0],[&quot;TRA · in-context&quot;,&quot;7 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;5 ± 2&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;6 ± 4&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;6 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;60 ± 4&quot;,0],[&quot;Dual · SAGC&quot;,&quot;59 ± 4&quot;,1]]}" style="--i:9">
 <span class="m-label"><code>cube-double-play</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:5;--b:7"></i><i class="tick" style="--v:35"></i><i class="pt pt-ring" style="--v:7"></i><i class="pt pt-accent" style="--v:5"></i>
@@ -360,7 +371,7 @@
 <i class="bell-stem" style="--a:59;--b:60"></i><i class="tick" style="--v:35"></i><i class="pt pt-ring" style="--v:60"></i><i class="pt pt-accent" style="--v:59"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="scene-play-v0: TRA in-context 46, SAGC 34; BYOL-γ in-context 44, SAGC 34; Dual in-context 72, SAGC 59" data-tip="{&quot;t&quot;:&quot;scene-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;46 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;46 ± 6&quot;,0],[&quot;TRA · SAGC&quot;,&quot;34 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;44 ± 9&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;34 ± 9&quot;,1],[&quot;Dual · in-context&quot;,&quot;72 ± 6&quot;,0],[&quot;Dual · SAGC&quot;,&quot;59 ± 7&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="scene-play-v0: TRA in-context 46, SAGC 34; BYOL-γ in-context 44, SAGC 34; Dual in-context 72, SAGC 59" data-tip="{&quot;t&quot;:&quot;scene-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;46 ± 3&quot;,0],[&quot;TRA · in-context&quot;,&quot;46 ± 6&quot;,0],[&quot;TRA · SAGC&quot;,&quot;34 ± 4&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;44 ± 9&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;34 ± 9&quot;,1],[&quot;Dual · in-context&quot;,&quot;72 ± 6&quot;,0],[&quot;Dual · SAGC&quot;,&quot;59 ± 7&quot;,1]]}" style="--i:10">
 <span class="m-label"><code>scene-play</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:34;--b:46"></i><i class="tick" style="--v:46"></i><i class="pt pt-ring" style="--v:46"></i><i class="pt pt-accent" style="--v:34"></i>
@@ -372,7 +383,7 @@
 <i class="bell-stem" style="--a:59;--b:72"></i><i class="tick" style="--v:46"></i><i class="pt pt-ring" style="--v:72"></i><i class="pt pt-accent" style="--v:59"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="puzzle-3x3-play-v0: TRA in-context 5, SAGC 17; BYOL-γ in-context 0, SAGC 1; Dual in-context 5, SAGC 24" data-tip="{&quot;t&quot;:&quot;puzzle-3x3-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;5 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;5 ± 1&quot;,0],[&quot;TRA · SAGC&quot;,&quot;17 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;1 ± 0&quot;,1],[&quot;Dual · in-context&quot;,&quot;5 ± 1&quot;,0],[&quot;Dual · SAGC&quot;,&quot;24 ± 5&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="puzzle-3x3-play-v0: TRA in-context 5, SAGC 17; BYOL-γ in-context 0, SAGC 1; Dual in-context 5, SAGC 24" data-tip="{&quot;t&quot;:&quot;puzzle-3x3-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;5 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;5 ± 1&quot;,0],[&quot;TRA · SAGC&quot;,&quot;17 ± 3&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;0 ± 0&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;1 ± 0&quot;,1],[&quot;Dual · in-context&quot;,&quot;5 ± 1&quot;,0],[&quot;Dual · SAGC&quot;,&quot;24 ± 5&quot;,1]]}" style="--i:11">
 <span class="m-label"><code>puzzle-3x3-play</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:5;--b:17"></i><i class="tick" style="--v:5"></i><i class="pt pt-ring" style="--v:5"></i><i class="pt pt-accent" style="--v:17"></i>
@@ -384,7 +395,7 @@
 <i class="bell-stem" style="--a:5;--b:24"></i><i class="tick" style="--v:5"></i><i class="pt pt-ring" style="--v:5"></i><i class="pt pt-accent" style="--v:24"></i>
 </div></div>
 </div>
-<div class="m-row" tabindex="0" role="img" aria-label="puzzle-4x4-play-v0: TRA in-context 10, SAGC 1; BYOL-γ in-context 1, SAGC 0; Dual in-context 23, SAGC 35" data-tip="{&quot;t&quot;:&quot;puzzle-4x4-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;14 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;10 ± 3&quot;,0],[&quot;TRA · SAGC&quot;,&quot;1 ± 1&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;1 ± 2&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;0 ± 0&quot;,1],[&quot;Dual · in-context&quot;,&quot;23 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;35 ± 2&quot;,1]]}">
+<div class="m-row" tabindex="0" role="img" aria-label="puzzle-4x4-play-v0: TRA in-context 10, SAGC 1; BYOL-γ in-context 1, SAGC 0; Dual in-context 23, SAGC 35" data-tip="{&quot;t&quot;:&quot;puzzle-4x4-play-v0&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;14 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;10 ± 3&quot;,0],[&quot;TRA · SAGC&quot;,&quot;1 ± 1&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;1 ± 2&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;0 ± 0&quot;,1],[&quot;Dual · in-context&quot;,&quot;23 ± 3&quot;,0],[&quot;Dual · SAGC&quot;,&quot;35 ± 2&quot;,1]]}" style="--i:12">
 <span class="m-label"><code>puzzle-4x4-play</code></span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:1;--b:10"></i><i class="tick" style="--v:14"></i><i class="pt pt-ring" style="--v:10"></i><i class="pt pt-accent" style="--v:1"></i>
@@ -396,7 +407,7 @@
 <i class="bell-stem" style="--a:23;--b:35"></i><i class="tick" style="--v:14"></i><i class="pt pt-ring" style="--v:23"></i><i class="pt pt-accent" style="--v:35"></i>
 </div></div>
 </div>
-<div class="m-row is-avg" tabindex="0" role="img" aria-label="Average: TRA in-context 15, SAGC 36; BYOL-γ in-context 19, SAGC 34; Dual in-context 41, SAGC 53" data-tip="{&quot;t&quot;:&quot;Average&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;34 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;15 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;36 ± 1&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;19 ± 2&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;34 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;41 ± 2&quot;,0],[&quot;Dual · SAGC&quot;,&quot;53 ± 1&quot;,1]]}">
+<div class="m-row is-avg" tabindex="0" role="img" aria-label="Average: TRA in-context 15, SAGC 36; BYOL-γ in-context 19, SAGC 34; Dual in-context 41, SAGC 53" data-tip="{&quot;t&quot;:&quot;Average&quot;,&quot;r&quot;:[[&quot;‘Original’ GCIVL&quot;,&quot;34 ± 1&quot;,0],[&quot;TRA · in-context&quot;,&quot;15 ± 2&quot;,0],[&quot;TRA · SAGC&quot;,&quot;36 ± 1&quot;,1],[&quot;BYOL-γ · in-context&quot;,&quot;19 ± 2&quot;,0],[&quot;BYOL-γ · SAGC&quot;,&quot;34 ± 1&quot;,1],[&quot;Dual · in-context&quot;,&quot;41 ± 2&quot;,0],[&quot;Dual · SAGC&quot;,&quot;53 ± 1&quot;,1]]}" style="--i:13">
 <span class="m-label">Average</span>
 <div class="m-cell"><div class="bell-track">
 <i class="bell-stem" style="--a:15;--b:36"></i><i class="tick" style="--v:34"></i><i class="pt pt-ring" style="--v:15"></i><i class="pt pt-accent" style="--v:36"></i>
@@ -452,201 +463,202 @@
       <h3 class="h-sub">Evaluation of AdaptFlow</h3>
       <p>We evaluate AdaptFlow on 27 tasks in OGBench and compare its performance with that of GCBC, GCIVL, GCIQL, QRL, CRL, HIQL, and CGCIVL. AdaptFlow outperforms or matches all baselines on 23 of 27 tasks.</p>
     </div>
-    <div class="wide panel panel-viz" data-vt-wrap="af">
+    <div class="wide panel panel-viz reveal" data-vt-wrap="af">
       <div class="vt-tabs" role="group" aria-label="Show the AdaptFlow evaluation as a chart or as a table"><button type="button" class="tab is-on" aria-pressed="true" data-vt="af" data-pane="chart">Chart</button><button type="button" class="tab" aria-pressed="false" data-vt="af" data-pane="table">Table</button></div>
       <div data-vt-pane="chart">
-        <figure class="viz viz-bul" style="--max:100">
-<figcaption class="viz-title">Success rate (%) of AdaptFlow and the best baseline on 27 OGBench tasks</figcaption>
+        <figure class="viz viz-dots" style="--max:100">
+<figcaption class="viz-title">Success rate (%) of AdaptFlow and seven baselines on 27 OGBench tasks</figcaption>
 <div class="viz-legend" aria-hidden="true">
-<span><i class="key key-bar"></i>AdaptFlow</span>
-<span><i class="key key-mark"></i>Best baseline, of GCBC, GCIVL, GCIQL, QRL, CRL, HIQL, CGCIVL</span>
+<span><i class="key key-dot key-accent"></i>AdaptFlow</span>
+<span><i class="key key-tk key-tk-best"></i>Best baseline</span>
+<span><i class="key key-tk key-tk-other"></i>Other baselines</span>
 </div>
-<div class="bul">
-<div class="bul-row bul-head" aria-hidden="true"><span class="bul-label"></span><div class="bul-track"><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:20">20</span><span style="--x:40">40</span><span style="--x:60">60</span><span style="--x:80">80</span><span style="--x:100">100</span></div></div><span class="bul-val"><i class="key key-bar"></i><em>AdaptFlow</em></span><span class="bul-best"><i class="key key-mark"></i><em>Best baseline</em></span></div>
-<div class="bul-group" role="group" aria-label="antmaze">
-<div class="bul-fam">antmaze</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-medium-navigate-v0: AdaptFlow 95 plus or minus 1 percent; best baseline HIQL, 96 percent" data-tip="{&quot;t&quot;:&quot;antmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;96 ± 1&quot;,0],[&quot;AdaptFlow&quot;,&quot;95 ± 1&quot;,1],[&quot;CRL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;95 ± 1&quot;,0],[&quot;QRL&quot;,&quot;88 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;72 ± 8&quot;,0],[&quot;GCIQL&quot;,&quot;71 ± 4&quot;,0],[&quot;GCBC&quot;,&quot;29 ± 4&quot;,0]]}">
-<span class="bul-label"><code>medium-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:95"></i><i class="bul-mark" style="--v:96"></i></div>
-<span class="bul-val">95</span>
-<span class="bul-best"><b>96</b><small>HIQL</small></span>
+<div class="dots">
+<div class="dots-row dots-head" aria-hidden="true"><span class="dots-label"></span><div class="dots-track"><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:20">20</span><span style="--x:40">40</span><span style="--x:60">60</span><span style="--x:80">80</span><span style="--x:100">100</span></div></div><span class="dots-val"><i class="key key-dot key-accent"></i><em>AdaptFlow</em></span><span class="dots-best"><i class="key key-tk key-tk-best"></i><em>Best baseline</em></span></div>
+<div class="dots-group" role="group" aria-label="antmaze">
+<div class="dots-fam" style="--i:0">antmaze</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-medium-navigate-v0: AdaptFlow 95 plus or minus 1 percent; best baseline HIQL, 96 percent" data-tip="{&quot;t&quot;:&quot;antmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;96 ± 1&quot;,0],[&quot;AdaptFlow&quot;,&quot;95 ± 1&quot;,1],[&quot;CRL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;95 ± 1&quot;,0],[&quot;QRL&quot;,&quot;88 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;72 ± 8&quot;,0],[&quot;GCIQL&quot;,&quot;71 ± 4&quot;,0],[&quot;GCBC&quot;,&quot;29 ± 4&quot;,0]]}" style="--i:0">
+<span class="dots-label"><code>medium-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:29"></i><i class="tk tk-other" style="--v:72"></i><i class="tk tk-other" style="--v:71"></i><i class="tk tk-other" style="--v:88"></i><i class="tk tk-other" style="--v:95"></i><i class="tk tk-other" style="--v:95"></i><i class="tk tk-best" style="--v:96"></i><i class="pt pt-accent" style="--v:95"></i></div>
+<span class="dots-val">95</span>
+<span class="dots-best"><b>96</b><small>HIQL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-large-navigate-v0: AdaptFlow 89 plus or minus 2 percent; best baseline HIQL and CGCIVL, 91 percent" data-tip="{&quot;t&quot;:&quot;antmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;91 ± 2&quot;,0],[&quot;CGCIVL&quot;,&quot;91 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;89 ± 2&quot;,1],[&quot;CRL&quot;,&quot;83 ± 4&quot;,0],[&quot;QRL&quot;,&quot;75 ± 6&quot;,0],[&quot;GCIQL&quot;,&quot;34 ± 4&quot;,0],[&quot;GCBC&quot;,&quot;24 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;16 ± 5&quot;,0]]}">
-<span class="bul-label"><code>large-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:89"></i><i class="bul-mark" style="--v:91"></i></div>
-<span class="bul-val">89</span>
-<span class="bul-best"><b>91</b><small>HIQL, CGCIVL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-large-navigate-v0: AdaptFlow 89 plus or minus 2 percent; best baseline HIQL and CGCIVL, 91 percent" data-tip="{&quot;t&quot;:&quot;antmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;91 ± 2&quot;,0],[&quot;CGCIVL&quot;,&quot;91 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;89 ± 2&quot;,1],[&quot;CRL&quot;,&quot;83 ± 4&quot;,0],[&quot;QRL&quot;,&quot;75 ± 6&quot;,0],[&quot;GCIQL&quot;,&quot;34 ± 4&quot;,0],[&quot;GCBC&quot;,&quot;24 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;16 ± 5&quot;,0]]}" style="--i:1">
+<span class="dots-label"><code>large-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:24"></i><i class="tk tk-other" style="--v:16"></i><i class="tk tk-other" style="--v:34"></i><i class="tk tk-other" style="--v:75"></i><i class="tk tk-other" style="--v:83"></i><i class="tk tk-best" style="--v:91"></i><i class="tk tk-best" style="--v:91"></i><i class="pt pt-accent" style="--v:89"></i></div>
+<span class="dots-val">89</span>
+<span class="dots-best"><b>91</b><small>HIQL, CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-giant-navigate-v0: AdaptFlow 70 plus or minus 5 percent; best baseline CGCIVL, 73 percent" data-tip="{&quot;t&quot;:&quot;antmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;73 ± 5&quot;,0],[&quot;AdaptFlow&quot;,&quot;70 ± 5&quot;,1],[&quot;HIQL&quot;,&quot;65 ± 5&quot;,0],[&quot;CRL&quot;,&quot;16 ± 3&quot;,0],[&quot;QRL&quot;,&quot;14 ± 3&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>giant-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:70"></i><i class="bul-mark" style="--v:73"></i></div>
-<span class="bul-val">70</span>
-<span class="bul-best"><b>73</b><small>CGCIVL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-giant-navigate-v0: AdaptFlow 70 plus or minus 5 percent; best baseline CGCIVL, 73 percent" data-tip="{&quot;t&quot;:&quot;antmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;73 ± 5&quot;,0],[&quot;AdaptFlow&quot;,&quot;70 ± 5&quot;,1],[&quot;HIQL&quot;,&quot;65 ± 5&quot;,0],[&quot;CRL&quot;,&quot;16 ± 3&quot;,0],[&quot;QRL&quot;,&quot;14 ± 3&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:2">
+<span class="dots-label"><code>giant-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:14"></i><i class="tk tk-other" style="--v:16"></i><i class="tk tk-other" style="--v:65"></i><i class="tk tk-best" style="--v:73"></i><i class="pt pt-accent" style="--v:70"></i></div>
+<span class="dots-val">70</span>
+<span class="dots-best"><b>73</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-teleport-navigate-v0: AdaptFlow 51 plus or minus 5 percent; best baseline CRL, 53 percent" data-tip="{&quot;t&quot;:&quot;antmaze-teleport-navigate-v0&quot;,&quot;r&quot;:[[&quot;CRL&quot;,&quot;53 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;51 ± 5&quot;,1],[&quot;HIQL&quot;,&quot;42 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;39 ± 3&quot;,0],[&quot;GCIQL&quot;,&quot;35 ± 5&quot;,0],[&quot;QRL&quot;,&quot;35 ± 5&quot;,0],[&quot;GCBC&quot;,&quot;26 ± 3&quot;,0]]}">
-<span class="bul-label"><code>teleport-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:51"></i><i class="bul-mark" style="--v:53"></i></div>
-<span class="bul-val">51</span>
-<span class="bul-best"><b>53</b><small>CRL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-teleport-navigate-v0: AdaptFlow 51 plus or minus 5 percent; best baseline CRL, 53 percent" data-tip="{&quot;t&quot;:&quot;antmaze-teleport-navigate-v0&quot;,&quot;r&quot;:[[&quot;CRL&quot;,&quot;53 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;51 ± 5&quot;,1],[&quot;HIQL&quot;,&quot;42 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;39 ± 3&quot;,0],[&quot;GCIQL&quot;,&quot;35 ± 5&quot;,0],[&quot;QRL&quot;,&quot;35 ± 5&quot;,0],[&quot;GCBC&quot;,&quot;26 ± 3&quot;,0]]}" style="--i:3">
+<span class="dots-label"><code>teleport-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:26"></i><i class="tk tk-other" style="--v:39"></i><i class="tk tk-other" style="--v:35"></i><i class="tk tk-other" style="--v:35"></i><i class="tk tk-other" style="--v:42"></i><i class="tk tk-best" style="--v:53"></i><i class="pt pt-accent" style="--v:51"></i></div>
+<span class="dots-val">51</span>
+<span class="dots-best"><b>53</b><small>CRL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-medium-stitch-v0: AdaptFlow 88 plus or minus 3 percent; best baseline HIQL, 94 percent" data-tip="{&quot;t&quot;:&quot;antmaze-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;94 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;91 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;88 ± 3&quot;,1],[&quot;QRL&quot;,&quot;59 ± 7&quot;,0],[&quot;CRL&quot;,&quot;53 ± 6&quot;,0],[&quot;GCBC&quot;,&quot;45 ± 11&quot;,0],[&quot;GCIVL&quot;,&quot;44 ± 6&quot;,0],[&quot;GCIQL&quot;,&quot;29 ± 6&quot;,0]]}">
-<span class="bul-label"><code>medium-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:88"></i><i class="bul-mark" style="--v:94"></i></div>
-<span class="bul-val">88</span>
-<span class="bul-best"><b>94</b><small>HIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-medium-stitch-v0: AdaptFlow 88 plus or minus 3 percent; best baseline HIQL, 94 percent" data-tip="{&quot;t&quot;:&quot;antmaze-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;94 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;91 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;88 ± 3&quot;,1],[&quot;QRL&quot;,&quot;59 ± 7&quot;,0],[&quot;CRL&quot;,&quot;53 ± 6&quot;,0],[&quot;GCBC&quot;,&quot;45 ± 11&quot;,0],[&quot;GCIVL&quot;,&quot;44 ± 6&quot;,0],[&quot;GCIQL&quot;,&quot;29 ± 6&quot;,0]]}" style="--i:4">
+<span class="dots-label"><code>medium-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:45"></i><i class="tk tk-other" style="--v:44"></i><i class="tk tk-other" style="--v:29"></i><i class="tk tk-other" style="--v:59"></i><i class="tk tk-other" style="--v:53"></i><i class="tk tk-other" style="--v:91"></i><i class="tk tk-best" style="--v:94"></i><i class="pt pt-accent" style="--v:88"></i></div>
+<span class="dots-val">88</span>
+<span class="dots-best"><b>94</b><small>HIQL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-large-stitch-v0: AdaptFlow 29 plus or minus 5 percent; best baseline CGCIVL, 79 percent" data-tip="{&quot;t&quot;:&quot;antmaze-large-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;79 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;67 ± 5&quot;,0],[&quot;AdaptFlow&quot;,&quot;29 ± 5&quot;,1],[&quot;GCIVL&quot;,&quot;18 ± 2&quot;,0],[&quot;QRL&quot;,&quot;18 ± 2&quot;,0],[&quot;CRL&quot;,&quot;11 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;7 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;3 ± 3&quot;,0]]}">
-<span class="bul-label"><code>large-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:29"></i><i class="bul-mark" style="--v:79"></i></div>
-<span class="bul-val">29</span>
-<span class="bul-best"><b>79</b><small>CGCIVL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-large-stitch-v0: AdaptFlow 29 plus or minus 5 percent; best baseline CGCIVL, 79 percent" data-tip="{&quot;t&quot;:&quot;antmaze-large-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;79 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;67 ± 5&quot;,0],[&quot;AdaptFlow&quot;,&quot;29 ± 5&quot;,1],[&quot;GCIVL&quot;,&quot;18 ± 2&quot;,0],[&quot;QRL&quot;,&quot;18 ± 2&quot;,0],[&quot;CRL&quot;,&quot;11 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;7 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;3 ± 3&quot;,0]]}" style="--i:5">
+<span class="dots-label"><code>large-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:3"></i><i class="tk tk-other" style="--v:18"></i><i class="tk tk-other" style="--v:7"></i><i class="tk tk-other" style="--v:18"></i><i class="tk tk-other" style="--v:11"></i><i class="tk tk-other" style="--v:67"></i><i class="tk tk-best" style="--v:79"></i><i class="pt pt-accent" style="--v:29"></i></div>
+<span class="dots-val">29</span>
+<span class="dots-best"><b>79</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-giant-stitch-v0: AdaptFlow 3 plus or minus 1 percent; best baseline HIQL, 2 percent" data-tip="{&quot;t&quot;:&quot;antmaze-giant-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;3 ± 1&quot;,1],[&quot;HIQL&quot;,&quot;2 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>giant-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:3"></i><i class="bul-mark" style="--v:2"></i></div>
-<span class="bul-val">3</span>
-<span class="bul-best"><b>2</b><small>HIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-giant-stitch-v0: AdaptFlow 3 plus or minus 1 percent; best baseline HIQL, 2 percent" data-tip="{&quot;t&quot;:&quot;antmaze-giant-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;3 ± 1&quot;,1],[&quot;HIQL&quot;,&quot;2 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:6">
+<span class="dots-label"><code>giant-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-best" style="--v:2"></i><i class="pt pt-accent" style="--v:3"></i></div>
+<span class="dots-val">3</span>
+<span class="dots-best"><b>2</b><small>HIQL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antmaze-teleport-stitch-v0: AdaptFlow 38 plus or minus 3 percent; best baseline GCIVL, 39 percent" data-tip="{&quot;t&quot;:&quot;antmaze-teleport-stitch-v0&quot;,&quot;r&quot;:[[&quot;GCIVL&quot;,&quot;39 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;38 ± 3&quot;,1],[&quot;HIQL&quot;,&quot;36 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;31 ± 6&quot;,0],[&quot;CRL&quot;,&quot;31 ± 4&quot;,0],[&quot;QRL&quot;,&quot;24 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;17 ± 2&quot;,0]]}">
-<span class="bul-label"><code>teleport-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:38"></i><i class="bul-mark" style="--v:39"></i></div>
-<span class="bul-val">38</span>
-<span class="bul-best"><b>39</b><small>GCIVL</small></span>
-</div>
-</div>
-<div class="bul-group" role="group" aria-label="humanoidmaze">
-<div class="bul-fam">humanoidmaze</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-navigate-v0: AdaptFlow 96 plus or minus 1 percent; best baseline CGCIVL, 91 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;96 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;91 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;89 ± 2&quot;,0],[&quot;CRL&quot;,&quot;60 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;27 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;24 ± 2&quot;,0],[&quot;QRL&quot;,&quot;21 ± 8&quot;,0],[&quot;GCBC&quot;,&quot;8 ± 2&quot;,0]]}">
-<span class="bul-label"><code>medium-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:96"></i><i class="bul-mark" style="--v:91"></i></div>
-<span class="bul-val">96</span>
-<span class="bul-best"><b>91</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-large-navigate-v0: AdaptFlow 69 plus or minus 4 percent; best baseline CGCIVL, 58 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;69 ± 4&quot;,1],[&quot;CGCIVL&quot;,&quot;58 ± 8&quot;,0],[&quot;HIQL&quot;,&quot;49 ± 4&quot;,0],[&quot;CRL&quot;,&quot;24 ± 4&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;2 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;2 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 0&quot;,0]]}">
-<span class="bul-label"><code>large-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:69"></i><i class="bul-mark" style="--v:58"></i></div>
-<span class="bul-val">69</span>
-<span class="bul-best"><b>58</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-giant-navigate-v0: AdaptFlow 39 plus or minus 3 percent; best baseline HIQL, 12 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;39 ± 3&quot;,1],[&quot;HIQL&quot;,&quot;12 ± 4&quot;,0],[&quot;CRL&quot;,&quot;3 ± 2&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>giant-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:39"></i><i class="bul-mark" style="--v:12"></i></div>
-<span class="bul-val">39</span>
-<span class="bul-best"><b>12</b><small>HIQL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-stitch-v0: AdaptFlow 88 plus or minus 6 percent; best baseline CGCIVL, 90 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;90 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;88 ± 6&quot;,1],[&quot;HIQL&quot;,&quot;88 ± 2&quot;,0],[&quot;CRL&quot;,&quot;36 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;29 ± 5&quot;,0],[&quot;QRL&quot;,&quot;18 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;12 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;12 ± 3&quot;,0]]}">
-<span class="bul-label"><code>medium-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:88"></i><i class="bul-mark" style="--v:90"></i></div>
-<span class="bul-val">88</span>
-<span class="bul-best"><b>90</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-large-stitch-v0: AdaptFlow 27 plus or minus 5 percent; best baseline CGCIVL, 32 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;32 ± 4&quot;,0],[&quot;HIQL&quot;,&quot;28 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;27 ± 5&quot;,1],[&quot;GCBC&quot;,&quot;6 ± 3&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;QRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>large-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:27"></i><i class="bul-mark" style="--v:32"></i></div>
-<span class="bul-val">27</span>
-<span class="bul-best"><b>32</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="humanoidmaze-giant-stitch-v0: AdaptFlow 0 plus or minus 0 percent; best baseline HIQL, 3 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-giant-stitch-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;3 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;0 ± 0&quot;,1],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>giant-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:0"></i><i class="bul-mark" style="--v:3"></i></div>
-<span class="bul-val">0</span>
-<span class="bul-best"><b>3</b><small>HIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="antmaze-teleport-stitch-v0: AdaptFlow 38 plus or minus 3 percent; best baseline GCIVL, 39 percent" data-tip="{&quot;t&quot;:&quot;antmaze-teleport-stitch-v0&quot;,&quot;r&quot;:[[&quot;GCIVL&quot;,&quot;39 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;38 ± 3&quot;,1],[&quot;HIQL&quot;,&quot;36 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;31 ± 6&quot;,0],[&quot;CRL&quot;,&quot;31 ± 4&quot;,0],[&quot;QRL&quot;,&quot;24 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;17 ± 2&quot;,0]]}" style="--i:7">
+<span class="dots-label"><code>teleport-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:31"></i><i class="tk tk-other" style="--v:17"></i><i class="tk tk-other" style="--v:24"></i><i class="tk tk-other" style="--v:31"></i><i class="tk tk-other" style="--v:36"></i><i class="tk tk-best" style="--v:39"></i><i class="pt pt-accent" style="--v:38"></i></div>
+<span class="dots-val">38</span>
+<span class="dots-best"><b>39</b><small>GCIVL</small></span>
 </div>
 </div>
-<div class="bul-group" role="group" aria-label="antsoccer">
-<div class="bul-fam">antsoccer</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antsoccer-arena-navigate-v0: AdaptFlow 71 plus or minus 2 percent; best baseline HIQL, 58 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;71 ± 2&quot;,1],[&quot;HIQL&quot;,&quot;58 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;50 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;47 ± 3&quot;,0],[&quot;CRL&quot;,&quot;23 ± 2&quot;,0],[&quot;QRL&quot;,&quot;8 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0]]}">
-<span class="bul-label"><code>arena-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:71"></i><i class="bul-mark" style="--v:58"></i></div>
-<span class="bul-val">71</span>
-<span class="bul-best"><b>58</b><small>HIQL</small></span>
+<div class="dots-group" role="group" aria-label="humanoidmaze">
+<div class="dots-fam" style="--i:8">humanoidmaze</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-navigate-v0: AdaptFlow 96 plus or minus 1 percent; best baseline CGCIVL, 91 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;96 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;91 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;89 ± 2&quot;,0],[&quot;CRL&quot;,&quot;60 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;27 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;24 ± 2&quot;,0],[&quot;QRL&quot;,&quot;21 ± 8&quot;,0],[&quot;GCBC&quot;,&quot;8 ± 2&quot;,0]]}" style="--i:8">
+<span class="dots-label"><code>medium-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:8"></i><i class="tk tk-other" style="--v:24"></i><i class="tk tk-other" style="--v:27"></i><i class="tk tk-other" style="--v:21"></i><i class="tk tk-other" style="--v:60"></i><i class="tk tk-other" style="--v:89"></i><i class="tk tk-best" style="--v:91"></i><i class="pt pt-accent" style="--v:96"></i></div>
+<span class="dots-val">96</span>
+<span class="dots-best"><b>91</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antsoccer-medium-navigate-v0: AdaptFlow 14 plus or minus 1 percent; best baseline HIQL, 13 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;14 ± 1&quot;,1],[&quot;HIQL&quot;,&quot;13 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;7 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;4 ± 1&quot;,0],[&quot;CRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;2 ± 2&quot;,0]]}">
-<span class="bul-label"><code>medium-navigate</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:14"></i><i class="bul-mark" style="--v:13"></i></div>
-<span class="bul-val">14</span>
-<span class="bul-best"><b>13</b><small>HIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-large-navigate-v0: AdaptFlow 69 plus or minus 4 percent; best baseline CGCIVL, 58 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;69 ± 4&quot;,1],[&quot;CGCIVL&quot;,&quot;58 ± 8&quot;,0],[&quot;HIQL&quot;,&quot;49 ± 4&quot;,0],[&quot;CRL&quot;,&quot;24 ± 4&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;2 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;2 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 0&quot;,0]]}" style="--i:9">
+<span class="dots-label"><code>large-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:5"></i><i class="tk tk-other" style="--v:24"></i><i class="tk tk-other" style="--v:49"></i><i class="tk tk-best" style="--v:58"></i><i class="pt pt-accent" style="--v:69"></i></div>
+<span class="dots-val">69</span>
+<span class="dots-best"><b>58</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antsoccer-arena-stitch-v0: AdaptFlow 55 plus or minus 4 percent; best baseline GCBC, 24 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;55 ± 4&quot;,1],[&quot;GCBC&quot;,&quot;24 ± 8&quot;,0],[&quot;GCIVL&quot;,&quot;21 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;15 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;1 ± 1&quot;,0],[&quot;CRL&quot;,&quot;1 ± 0&quot;,0]]}">
-<span class="bul-label"><code>arena-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:55"></i><i class="bul-mark" style="--v:24"></i></div>
-<span class="bul-val">55</span>
-<span class="bul-best"><b>24</b><small>GCBC</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-giant-navigate-v0: AdaptFlow 39 plus or minus 3 percent; best baseline HIQL, 12 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-giant-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;39 ± 3&quot;,1],[&quot;HIQL&quot;,&quot;12 ± 4&quot;,0],[&quot;CRL&quot;,&quot;3 ± 2&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:10">
+<span class="dots-label"><code>giant-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-best" style="--v:12"></i><i class="pt pt-accent" style="--v:39"></i></div>
+<span class="dots-val">39</span>
+<span class="dots-best"><b>12</b><small>HIQL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="antsoccer-medium-stitch-v0: AdaptFlow 7 plus or minus 2 percent; best baseline HIQL, 4 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;7 ± 2&quot;,1],[&quot;HIQL&quot;,&quot;4 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>medium-stitch</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:7"></i><i class="bul-mark" style="--v:4"></i></div>
-<span class="bul-val">7</span>
-<span class="bul-best"><b>4</b><small>HIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-stitch-v0: AdaptFlow 88 plus or minus 6 percent; best baseline CGCIVL, 90 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;90 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;88 ± 6&quot;,1],[&quot;HIQL&quot;,&quot;88 ± 2&quot;,0],[&quot;CRL&quot;,&quot;36 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;29 ± 5&quot;,0],[&quot;QRL&quot;,&quot;18 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;12 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;12 ± 3&quot;,0]]}" style="--i:11">
+<span class="dots-label"><code>medium-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:29"></i><i class="tk tk-other" style="--v:12"></i><i class="tk tk-other" style="--v:12"></i><i class="tk tk-other" style="--v:18"></i><i class="tk tk-other" style="--v:36"></i><i class="tk tk-other" style="--v:88"></i><i class="tk tk-best" style="--v:90"></i><i class="pt pt-accent" style="--v:88"></i></div>
+<span class="dots-val">88</span>
+<span class="dots-best"><b>90</b><small>CGCIVL</small></span>
 </div>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-large-stitch-v0: AdaptFlow 27 plus or minus 5 percent; best baseline CGCIVL, 32 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-large-stitch-v0&quot;,&quot;r&quot;:[[&quot;CGCIVL&quot;,&quot;32 ± 4&quot;,0],[&quot;HIQL&quot;,&quot;28 ± 3&quot;,0],[&quot;AdaptFlow&quot;,&quot;27 ± 5&quot;,1],[&quot;GCBC&quot;,&quot;6 ± 3&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;QRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:12">
+<span class="dots-label"><code>large-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:6"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-other" style="--v:4"></i><i class="tk tk-other" style="--v:28"></i><i class="tk tk-best" style="--v:32"></i><i class="pt pt-accent" style="--v:27"></i></div>
+<span class="dots-val">27</span>
+<span class="dots-best"><b>32</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-group" role="group" aria-label="cube">
-<div class="bul-fam">cube</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="cube-single-play-v0: AdaptFlow 93 plus or minus 1 percent; best baseline CGCIVL, 84 percent" data-tip="{&quot;t&quot;:&quot;cube-single-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;93 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;84 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;68 ± 6&quot;,0],[&quot;GCIVL&quot;,&quot;53 ± 4&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;15 ± 3&quot;,0],[&quot;GCBC&quot;,&quot;6 ± 2&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}">
-<span class="bul-label"><code>single-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:93"></i><i class="bul-mark" style="--v:84"></i></div>
-<span class="bul-val">93</span>
-<span class="bul-best"><b>84</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="cube-double-play-v0: AdaptFlow 72 plus or minus 2 percent; best baseline CGCIVL, 46 percent" data-tip="{&quot;t&quot;:&quot;cube-double-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;72 ± 2&quot;,1],[&quot;CGCIVL&quot;,&quot;46 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;40 ± 5&quot;,0],[&quot;GCIVL&quot;,&quot;36 ± 3&quot;,0],[&quot;CRL&quot;,&quot;10 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;6 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 1&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0]]}">
-<span class="bul-label"><code>double-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:72"></i><i class="bul-mark" style="--v:46"></i></div>
-<span class="bul-val">72</span>
-<span class="bul-best"><b>46</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="cube-triple-play-v0: AdaptFlow 15 plus or minus 1 percent; best baseline CGCIVL, 5 percent" data-tip="{&quot;t&quot;:&quot;cube-triple-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;15 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;5 ± 2&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>triple-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:15"></i><i class="bul-mark" style="--v:5"></i></div>
-<span class="bul-val">15</span>
-<span class="bul-best"><b>5</b><small>CGCIVL</small></span>
-</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="cube-quadruple-play-v0: AdaptFlow 1 plus or minus 2 percent; best baseline GCBC and GCIVL and GCIQL and QRL and CRL and HIQL and CGCIVL, 0 percent" data-tip="{&quot;t&quot;:&quot;cube-quadruple-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;1 ± 2&quot;,1],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0],[&quot;HIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;CGCIVL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>quadruple-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:1"></i><i class="bul-mark" style="--v:0"></i></div>
-<span class="bul-val">1</span>
-<span class="bul-best"><b>0</b><small>7 baselines</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-giant-stitch-v0: AdaptFlow 0 plus or minus 0 percent; best baseline HIQL, 3 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-giant-stitch-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;3 ± 2&quot;,0],[&quot;AdaptFlow&quot;,&quot;0 ± 0&quot;,1],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:13">
+<span class="dots-label"><code>giant-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-best" style="--v:3"></i><i class="pt pt-accent" style="--v:0"></i></div>
+<span class="dots-val">0</span>
+<span class="dots-best"><b>3</b><small>HIQL</small></span>
 </div>
 </div>
-<div class="bul-group" role="group" aria-label="scene">
-<div class="bul-fam">scene</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="scene-play-v0: AdaptFlow 82 plus or minus 2 percent; best baseline CGCIVL, 77 percent" data-tip="{&quot;t&quot;:&quot;scene-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;82 ± 2&quot;,1],[&quot;CGCIVL&quot;,&quot;77 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;51 ± 4&quot;,0],[&quot;GCIVL&quot;,&quot;42 ± 4&quot;,0],[&quot;HIQL&quot;,&quot;38 ± 3&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}">
-<span class="bul-label"><code>play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:82"></i><i class="bul-mark" style="--v:77"></i></div>
-<span class="bul-val">82</span>
-<span class="bul-best"><b>77</b><small>CGCIVL</small></span>
+<div class="dots-group" role="group" aria-label="antsoccer">
+<div class="dots-fam" style="--i:14">antsoccer</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="antsoccer-arena-navigate-v0: AdaptFlow 71 plus or minus 2 percent; best baseline HIQL, 58 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;71 ± 2&quot;,1],[&quot;HIQL&quot;,&quot;58 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;50 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;47 ± 3&quot;,0],[&quot;CRL&quot;,&quot;23 ± 2&quot;,0],[&quot;QRL&quot;,&quot;8 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:14">
+<span class="dots-label"><code>arena-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:5"></i><i class="tk tk-other" style="--v:47"></i><i class="tk tk-other" style="--v:50"></i><i class="tk tk-other" style="--v:8"></i><i class="tk tk-other" style="--v:23"></i><i class="tk tk-best" style="--v:58"></i><i class="pt pt-accent" style="--v:71"></i></div>
+<span class="dots-val">71</span>
+<span class="dots-best"><b>58</b><small>HIQL</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="antsoccer-medium-navigate-v0: AdaptFlow 14 plus or minus 1 percent; best baseline HIQL, 13 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;14 ± 1&quot;,1],[&quot;HIQL&quot;,&quot;13 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;7 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;4 ± 1&quot;,0],[&quot;CRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;2 ± 2&quot;,0]]}" style="--i:15">
+<span class="dots-label"><code>medium-navigate</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:4"></i><i class="tk tk-other" style="--v:7"></i><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-best" style="--v:13"></i><i class="pt pt-accent" style="--v:14"></i></div>
+<span class="dots-val">14</span>
+<span class="dots-best"><b>13</b><small>HIQL</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="antsoccer-arena-stitch-v0: AdaptFlow 55 plus or minus 4 percent; best baseline GCBC, 24 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;55 ± 4&quot;,1],[&quot;GCBC&quot;,&quot;24 ± 8&quot;,0],[&quot;GCIVL&quot;,&quot;21 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;15 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;1 ± 1&quot;,0],[&quot;CRL&quot;,&quot;1 ± 0&quot;,0]]}" style="--i:16">
+<span class="dots-label"><code>arena-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:21"></i><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:15"></i><i class="tk tk-best" style="--v:24"></i><i class="pt pt-accent" style="--v:55"></i></div>
+<span class="dots-val">55</span>
+<span class="dots-best"><b>24</b><small>GCBC</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="antsoccer-medium-stitch-v0: AdaptFlow 7 plus or minus 2 percent; best baseline HIQL, 4 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-medium-stitch-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;7 ± 2&quot;,1],[&quot;HIQL&quot;,&quot;4 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:17">
+<span class="dots-label"><code>medium-stitch</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-best" style="--v:4"></i><i class="pt pt-accent" style="--v:7"></i></div>
+<span class="dots-val">7</span>
+<span class="dots-best"><b>4</b><small>HIQL</small></span>
 </div>
 </div>
-<div class="bul-group" role="group" aria-label="puzzle">
-<div class="bul-fam">puzzle</div>
-<div class="bul-row" tabindex="0" role="img" aria-label="puzzle-3x3-play-v0: AdaptFlow 100 plus or minus 0 percent; best baseline GCIQL, 95 percent" data-tip="{&quot;t&quot;:&quot;puzzle-3x3-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;100 ± 0&quot;,1],[&quot;GCIQL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;13 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;12 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;6 ± 1&quot;,0],[&quot;CRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0]]}">
-<span class="bul-label"><code>3x3-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:100"></i><i class="bul-mark" style="--v:95"></i></div>
-<span class="bul-val">100</span>
-<span class="bul-best"><b>95</b><small>GCIQL</small></span>
+<div class="dots-group" role="group" aria-label="cube">
+<div class="dots-fam" style="--i:18">cube</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="cube-single-play-v0: AdaptFlow 93 plus or minus 1 percent; best baseline CGCIVL, 84 percent" data-tip="{&quot;t&quot;:&quot;cube-single-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;93 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;84 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;68 ± 6&quot;,0],[&quot;GCIVL&quot;,&quot;53 ± 4&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;15 ± 3&quot;,0],[&quot;GCBC&quot;,&quot;6 ± 2&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:18">
+<span class="dots-label"><code>single-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:6"></i><i class="tk tk-other" style="--v:53"></i><i class="tk tk-other" style="--v:68"></i><i class="tk tk-other" style="--v:5"></i><i class="tk tk-other" style="--v:19"></i><i class="tk tk-other" style="--v:15"></i><i class="tk tk-best" style="--v:84"></i><i class="pt pt-accent" style="--v:93"></i></div>
+<span class="dots-val">93</span>
+<span class="dots-best"><b>84</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="puzzle-4x4-play-v0: AdaptFlow 95 plus or minus 3 percent; best baseline CGCIVL, 32 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x4-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;95 ± 3&quot;,1],[&quot;CGCIVL&quot;,&quot;32 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;26 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;13 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;7 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>4x4-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:95"></i><i class="bul-mark" style="--v:32"></i></div>
-<span class="bul-val">95</span>
-<span class="bul-best"><b>32</b><small>CGCIVL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="cube-double-play-v0: AdaptFlow 72 plus or minus 2 percent; best baseline CGCIVL, 46 percent" data-tip="{&quot;t&quot;:&quot;cube-double-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;72 ± 2&quot;,1],[&quot;CGCIVL&quot;,&quot;46 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;40 ± 5&quot;,0],[&quot;GCIVL&quot;,&quot;36 ± 3&quot;,0],[&quot;CRL&quot;,&quot;10 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;6 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 1&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0]]}" style="--i:19">
+<span class="dots-label"><code>double-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:36"></i><i class="tk tk-other" style="--v:40"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:10"></i><i class="tk tk-other" style="--v:6"></i><i class="tk tk-best" style="--v:46"></i><i class="pt pt-accent" style="--v:72"></i></div>
+<span class="dots-val">72</span>
+<span class="dots-best"><b>46</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="puzzle-4x5-play-v0: AdaptFlow 20 plus or minus 0 percent; best baseline CGCIVL, 15 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x5-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;20 ± 0&quot;,1],[&quot;CGCIVL&quot;,&quot;15 ± 3&quot;,0],[&quot;GCIQL&quot;,&quot;14 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;7 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;4 ± 1&quot;,0],[&quot;CRL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>4x5-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:20"></i><i class="bul-mark" style="--v:15"></i></div>
-<span class="bul-val">20</span>
-<span class="bul-best"><b>15</b><small>CGCIVL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="cube-triple-play-v0: AdaptFlow 15 plus or minus 1 percent; best baseline CGCIVL, 5 percent" data-tip="{&quot;t&quot;:&quot;cube-triple-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;15 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;5 ± 2&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;GCIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;1 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;1 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:20">
+<span class="dots-label"><code>triple-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:4"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-best" style="--v:5"></i><i class="pt pt-accent" style="--v:15"></i></div>
+<span class="dots-val">15</span>
+<span class="dots-best"><b>5</b><small>CGCIVL</small></span>
 </div>
-<div class="bul-row" tabindex="0" role="img" aria-label="puzzle-4x6-play-v0: AdaptFlow 19 plus or minus 1 percent; best baseline GCIQL, 12 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x6-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;19 ± 1&quot;,1],[&quot;GCIQL&quot;,&quot;12 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;10 ± 2&quot;,0],[&quot;CGCIVL&quot;,&quot;9 ± 2&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}">
-<span class="bul-label"><code>4x6-play</code></span>
-<div class="bul-track"><i class="bul-bar" style="--v:19"></i><i class="bul-mark" style="--v:12"></i></div>
-<span class="bul-val">19</span>
-<span class="bul-best"><b>12</b><small>GCIQL</small></span>
+<div class="dots-row" tabindex="0" role="img" aria-label="cube-quadruple-play-v0: AdaptFlow 1 plus or minus 2 percent; best baseline GCBC and GCIVL and GCIQL and QRL and CRL and HIQL and CGCIVL, 0 percent" data-tip="{&quot;t&quot;:&quot;cube-quadruple-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;1 ± 2&quot;,1],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIVL&quot;,&quot;0 ± 0&quot;,0],[&quot;GCIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0],[&quot;HIQL&quot;,&quot;0 ± 0&quot;,0],[&quot;CGCIVL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:21">
+<span class="dots-label"><code>quadruple-play</code></span>
+<div class="dots-track"><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="tk tk-best" style="--v:0"></i><i class="pt pt-accent" style="--v:1"></i></div>
+<span class="dots-val">1</span>
+<span class="dots-best"><b>0</b><small>7 baselines</small></span>
+</div>
+</div>
+<div class="dots-group" role="group" aria-label="scene">
+<div class="dots-fam" style="--i:22">scene</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="scene-play-v0: AdaptFlow 82 plus or minus 2 percent; best baseline CGCIVL, 77 percent" data-tip="{&quot;t&quot;:&quot;scene-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;82 ± 2&quot;,1],[&quot;CGCIVL&quot;,&quot;77 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;51 ± 4&quot;,0],[&quot;GCIVL&quot;,&quot;42 ± 4&quot;,0],[&quot;HIQL&quot;,&quot;38 ± 3&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:22">
+<span class="dots-label"><code>play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:5"></i><i class="tk tk-other" style="--v:42"></i><i class="tk tk-other" style="--v:51"></i><i class="tk tk-other" style="--v:5"></i><i class="tk tk-other" style="--v:19"></i><i class="tk tk-other" style="--v:38"></i><i class="tk tk-best" style="--v:77"></i><i class="pt pt-accent" style="--v:82"></i></div>
+<span class="dots-val">82</span>
+<span class="dots-best"><b>77</b><small>CGCIVL</small></span>
+</div>
+</div>
+<div class="dots-group" role="group" aria-label="puzzle">
+<div class="dots-fam" style="--i:23">puzzle</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="puzzle-3x3-play-v0: AdaptFlow 100 plus or minus 0 percent; best baseline GCIQL, 95 percent" data-tip="{&quot;t&quot;:&quot;puzzle-3x3-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;100 ± 0&quot;,1],[&quot;GCIQL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;13 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;12 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;6 ± 1&quot;,0],[&quot;CRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0]]}" style="--i:23">
+<span class="dots-label"><code>3x3-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:2"></i><i class="tk tk-other" style="--v:6"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-other" style="--v:12"></i><i class="tk tk-other" style="--v:13"></i><i class="tk tk-best" style="--v:95"></i><i class="pt pt-accent" style="--v:100"></i></div>
+<span class="dots-val">100</span>
+<span class="dots-best"><b>95</b><small>GCIQL</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="puzzle-4x4-play-v0: AdaptFlow 95 plus or minus 3 percent; best baseline CGCIVL, 32 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x4-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;95 ± 3&quot;,1],[&quot;CGCIVL&quot;,&quot;32 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;26 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;13 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;7 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0],[&quot;CRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:24">
+<span class="dots-label"><code>4x4-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:13"></i><i class="tk tk-other" style="--v:26"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:7"></i><i class="tk tk-best" style="--v:32"></i><i class="pt pt-accent" style="--v:95"></i></div>
+<span class="dots-val">95</span>
+<span class="dots-best"><b>32</b><small>CGCIVL</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="puzzle-4x5-play-v0: AdaptFlow 20 plus or minus 0 percent; best baseline CGCIVL, 15 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x5-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;20 ± 0&quot;,1],[&quot;CGCIVL&quot;,&quot;15 ± 3&quot;,0],[&quot;GCIQL&quot;,&quot;14 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;7 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;4 ± 1&quot;,0],[&quot;CRL&quot;,&quot;1 ± 0&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:25">
+<span class="dots-label"><code>4x5-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:7"></i><i class="tk tk-other" style="--v:14"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:1"></i><i class="tk tk-other" style="--v:4"></i><i class="tk tk-best" style="--v:15"></i><i class="pt pt-accent" style="--v:20"></i></div>
+<span class="dots-val">20</span>
+<span class="dots-best"><b>15</b><small>CGCIVL</small></span>
+</div>
+<div class="dots-row" tabindex="0" role="img" aria-label="puzzle-4x6-play-v0: AdaptFlow 19 plus or minus 1 percent; best baseline GCIQL, 12 percent" data-tip="{&quot;t&quot;:&quot;puzzle-4x6-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;19 ± 1&quot;,1],[&quot;GCIQL&quot;,&quot;12 ± 1&quot;,0],[&quot;GCIVL&quot;,&quot;10 ± 2&quot;,0],[&quot;CGCIVL&quot;,&quot;9 ± 2&quot;,0],[&quot;CRL&quot;,&quot;4 ± 1&quot;,0],[&quot;HIQL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;0 ± 0&quot;,0],[&quot;QRL&quot;,&quot;0 ± 0&quot;,0]]}" style="--i:26">
+<span class="dots-label"><code>4x6-play</code></span>
+<div class="dots-track"><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:10"></i><i class="tk tk-other" style="--v:0"></i><i class="tk tk-other" style="--v:4"></i><i class="tk tk-other" style="--v:3"></i><i class="tk tk-other" style="--v:9"></i><i class="tk tk-best" style="--v:12"></i><i class="pt pt-accent" style="--v:19"></i></div>
+<span class="dots-val">19</span>
+<span class="dots-best"><b>12</b><small>GCIQL</small></span>
 </div>
 </div>
 </div>
 </figure>
 
-        <p class="note">Best baseline: the highest average success rate among the seven baselines, each trained for 1M steps.</p>
+        <p class="note">Baselines: GCBC, GCIVL, GCIQL, QRL, CRL, HIQL, and CGCIVL, each trained for 1M steps. Best baseline: the highest average success rate among them.</p>
       </div>
       <div data-vt-pane="table" hidden>
         <p class="viz-title">Success rate (%) of AdaptFlow and seven baselines on 27 OGBench tasks</p>
@@ -718,7 +730,7 @@
       <p>We further investigate the key design choices and the role of individual components in SAGC and AdaptFlow by addressing the following questions through controlled ablation studies.</p>
       <h3 class="h-q">How do the components of AdaptFlow contribute to its performance?</h3>
     </div>
-    <div class="wide panel panel-viz" data-vt-wrap="abl">
+    <div class="wide panel panel-viz reveal" data-vt-wrap="abl">
       <div class="vt-tabs" role="group" aria-label="Show the ablation study as a chart or as a table"><button type="button" class="tab is-on" aria-pressed="true" data-vt="abl" data-pane="chart">Chart</button><button type="button" class="tab" aria-pressed="false" data-vt="abl" data-pane="table">Table</button></div>
       <div data-vt-pane="chart">
         <figure class="viz viz-abm" style="--max:100">
@@ -726,7 +738,7 @@
 <div class="matrix-scroll" tabindex="0" role="region" aria-label="Chart: success rates of AdaptFlow and its ablations">
 <div class="matrix abm" style="--cols:6">
 <div class="m-row m-head" aria-hidden="true"><span class="m-label"></span><div class="m-cell"><span class="m-col"><code>antmaze-<wbr>large-<wbr>navigate</code></span></div><div class="m-cell"><span class="m-col"><code>humanoidmaze-<wbr>medium-<wbr>navigate</code></span></div><div class="m-cell"><span class="m-col"><code>cube-<wbr>double-<wbr>play</code></span></div><div class="m-cell"><span class="m-col"><code>scene-<wbr>play</code></span></div><div class="m-cell"><span class="m-col"><code>puzzle-<wbr>4x4-<wbr>play</code></span></div><div class="m-cell is-avg"><span class="m-col"><b>Average</b></span></div></div>
-<div class="m-row is-full">
+<div class="m-row is-full" style="--i:0">
 <span class="m-label">AdaptFlow</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-accent" style="--v:88" tabindex="0" role="img" aria-label="AdaptFlow, antmaze-large-navigate-v0: 88 plus or minus 1 percent" data-tip-value="88 &plusmn; 1 %" data-tip-label="AdaptFlow &middot; antmaze-large-navigate-v0"><span class="bar-val">88</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-accent" style="--v:96" tabindex="0" role="img" aria-label="AdaptFlow, humanoidmaze-medium-navigate-v0: 96 plus or minus 1 percent" data-tip-value="96 &plusmn; 1 %" data-tip-label="AdaptFlow &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">96</span></div></div></div>
@@ -735,7 +747,7 @@
 <div class="m-cell"><div class="viz-track"><div class="bar bar-accent" style="--v:95" tabindex="0" role="img" aria-label="AdaptFlow, puzzle-4x4-play-v0: 95 plus or minus 3 percent" data-tip-value="95 &plusmn; 3 %" data-tip-label="AdaptFlow &middot; puzzle-4x4-play-v0"><span class="bar-val">95</span></div></div></div>
 <div class="m-cell is-avg"><div class="viz-track"><div class="bar bar-accent" style="--v:87" tabindex="0" role="img" aria-label="AdaptFlow, Average: 87 plus or minus 1 percent" data-tip-value="87 &plusmn; 1 %" data-tip-label="AdaptFlow &middot; Average"><span class="bar-val">87</span></div></div></div>
 </div>
-<div class="m-row">
+<div class="m-row" style="--i:2">
 <span class="m-label">In-context</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:23" tabindex="0" role="img" aria-label="In-context, antmaze-large-navigate-v0: 23 plus or minus 3 percent" data-tip-value="23 &plusmn; 3 %" data-tip-label="In-context &middot; antmaze-large-navigate-v0"><span class="bar-val">23</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:19" tabindex="0" role="img" aria-label="In-context, humanoidmaze-medium-navigate-v0: 19 plus or minus 2 percent" data-tip-value="19 &plusmn; 2 %" data-tip-label="In-context &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">19</span></div></div></div>
@@ -744,7 +756,7 @@
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:73" tabindex="0" role="img" aria-label="In-context, puzzle-4x4-play-v0: 73 plus or minus 11 percent" data-tip-value="73 &plusmn; 11 %" data-tip-label="In-context &middot; puzzle-4x4-play-v0"><span class="bar-val">73</span></div></div></div>
 <div class="m-cell is-avg"><div class="viz-track"><div class="bar bar-muted" style="--v:45" tabindex="0" role="img" aria-label="In-context, Average: 45 plus or minus 3 percent" data-tip-value="45 &plusmn; 3 %" data-tip-label="In-context &middot; Average"><span class="bar-val">45</span></div></div></div>
 </div>
-<div class="m-row">
+<div class="m-row" style="--i:4">
 <span class="m-label">w/o state anchor</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:13" tabindex="0" role="img" aria-label="w/o state anchor, antmaze-large-navigate-v0: 13 plus or minus 2 percent" data-tip-value="13 &plusmn; 2 %" data-tip-label="w/o state anchor &middot; antmaze-large-navigate-v0"><span class="bar-val">13</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:17" tabindex="0" role="img" aria-label="w/o state anchor, humanoidmaze-medium-navigate-v0: 17 plus or minus 2 percent" data-tip-value="17 &plusmn; 2 %" data-tip-label="w/o state anchor &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">17</span></div></div></div>
@@ -753,7 +765,7 @@
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:22" tabindex="0" role="img" aria-label="w/o state anchor, puzzle-4x4-play-v0: 22 plus or minus 3 percent" data-tip-value="22 &plusmn; 3 %" data-tip-label="w/o state anchor &middot; puzzle-4x4-play-v0"><span class="bar-val">22</span></div></div></div>
 <div class="m-cell is-avg"><div class="viz-track"><div class="bar bar-muted" style="--v:33" tabindex="0" role="img" aria-label="w/o state anchor, Average: 33 plus or minus 3 percent" data-tip-value="33 &plusmn; 3 %" data-tip-label="w/o state anchor &middot; Average"><span class="bar-val">33</span></div></div></div>
 </div>
-<div class="m-row">
+<div class="m-row" style="--i:6">
 <span class="m-label">w/o rep.</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:28" tabindex="0" role="img" aria-label="w/o rep., antmaze-large-navigate-v0: 28 plus or minus 4 percent" data-tip-value="28 &plusmn; 4 %" data-tip-label="w/o rep. &middot; antmaze-large-navigate-v0"><span class="bar-val">28</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:32" tabindex="0" role="img" aria-label="w/o rep., humanoidmaze-medium-navigate-v0: 32 plus or minus 2 percent" data-tip-value="32 &plusmn; 2 %" data-tip-label="w/o rep. &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">32</span></div></div></div>
@@ -762,7 +774,7 @@
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:98" tabindex="0" role="img" aria-label="w/o rep., puzzle-4x4-play-v0: 98 plus or minus 0 percent" data-tip-value="98 &plusmn; 0 %" data-tip-label="w/o rep. &middot; puzzle-4x4-play-v0"><span class="bar-val">98</span></div></div></div>
 <div class="m-cell is-avg"><div class="viz-track"><div class="bar bar-muted" style="--v:48" tabindex="0" role="img" aria-label="w/o rep., Average: 48 plus or minus 2 percent" data-tip-value="48 &plusmn; 2 %" data-tip-label="w/o rep. &middot; Average"><span class="bar-val">48</span></div></div></div>
 </div>
-<div class="m-row">
+<div class="m-row" style="--i:8">
 <span class="m-label">w/o direct input</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:80" tabindex="0" role="img" aria-label="w/o direct input, antmaze-large-navigate-v0: 80 plus or minus 2 percent" data-tip-value="80 &plusmn; 2 %" data-tip-label="w/o direct input &middot; antmaze-large-navigate-v0"><span class="bar-val">80</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:18" tabindex="0" role="img" aria-label="w/o direct input, humanoidmaze-medium-navigate-v0: 18 plus or minus 3 percent" data-tip-value="18 &plusmn; 3 %" data-tip-label="w/o direct input &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">18</span></div></div></div>
@@ -771,7 +783,7 @@
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:91" tabindex="0" role="img" aria-label="w/o direct input, puzzle-4x4-play-v0: 91 plus or minus 6 percent" data-tip-value="91 &plusmn; 6 %" data-tip-label="w/o direct input &middot; puzzle-4x4-play-v0"><span class="bar-val">91</span></div></div></div>
 <div class="m-cell is-avg"><div class="viz-track"><div class="bar bar-muted" style="--v:55" tabindex="0" role="img" aria-label="w/o direct input, Average: 55 plus or minus 1 percent" data-tip-value="55 &plusmn; 1 %" data-tip-label="w/o direct input &middot; Average"><span class="bar-val">55</span></div></div></div>
 </div>
-<div class="m-row">
+<div class="m-row" style="--i:10">
 <span class="m-label">Gaussian policy</span>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:78" tabindex="0" role="img" aria-label="Gaussian policy, antmaze-large-navigate-v0: 78 plus or minus 5 percent" data-tip-value="78 &plusmn; 5 %" data-tip-label="Gaussian policy &middot; antmaze-large-navigate-v0"><span class="bar-val">78</span></div></div></div>
 <div class="m-cell"><div class="viz-track"><div class="bar bar-muted" style="--v:92" tabindex="0" role="img" aria-label="Gaussian policy, humanoidmaze-medium-navigate-v0: 92 plus or minus 1 percent" data-tip-value="92 &plusmn; 1 %" data-tip-label="Gaussian policy &middot; humanoidmaze-medium-navigate-v0"><span class="bar-val">92</span></div></div></div>
@@ -811,7 +823,7 @@
     <div class="col prose gap-top">
       <h3 class="h-sub">Further questions</h3>
     </div>
-    <div class="col qa">
+    <div class="col qa reveal">
       <details>
         <summary>Does SAGC’s performance gain merely stem from a larger parameter count?</summary>
         <div class="qa-body">
@@ -899,7 +911,7 @@
       <div class="bib"><button type="button" class="bib-copy" data-copy="#bibtex">Copy</button><pre id="bibtex"><code>@inproceedings{joo2026adaptflow,
   title     = {{AdaptFlow}: State-Anchored Modulation with Flow Matching
                for Offline Goal-Conditioned {RL}},
-  author    = {Joo, Jaeseok and Yang, Insoon},
+  author    = {Jaeseok Joo and Insoon Yang},
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2026}
 }</code></pre></div>

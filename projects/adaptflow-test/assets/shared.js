@@ -84,7 +84,7 @@
     var rev = doc.querySelectorAll(".reveal");
     var calm = STATIC || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (rev.length && !calm) {
-      root.classList.add("has-reveal");
+      root.classList.add("has-reveal"); window.__reveal = true;
       var io2 = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io2.unobserve(en.target); } });
       }, { rootMargin: "0px 0px -8% 0px" });

@@ -182,13 +182,6 @@ table.res code { font-size: .9em; }
 
 /* ------------------------------------------------------------ rollout clips */
 .clip { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #11152a; }
-/* the wall never grows taller than the first screen: its width follows the room its rows (--rows) have */
-.hero-wall-clips { grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(40vw, 540px, calc((100vh - 174px - (var(--rows, 3) - 1) * 14px) / var(--rows, 3) * 3 + 28px)); min-width: 300px; }
-.hero-wall-clips .clip { border-radius: 14px; }
-.hero-wall-clips .clip:nth-child(3n+2) { translate: 0 -44px; }
-.hero-wall-cap { position: absolute; z-index: 3; right: max(28px, calc(50vw - 616px + 32px)); bottom: 26px; margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-2); }
-.hero-wall-cap a { text-decoration: none; }
-.hero-wall-cap a:hover { color: var(--on-night); }
 .rollouts { margin: 52px auto 0; max-width: 1040px; }
 /* one row per kind of task; in a row every clip has the same height, its width follows its shape (--ar) */
 .rollouts-row { display: flex; justify-content: center; gap: 20px; }
@@ -225,29 +218,31 @@ table.res code { font-size: .9em; }
 .pt-ring, .viz .key-ring { width: 11px; height: 11px; background: var(--viz-surface); border: 2px solid #7c8398; }
 .pt-accent { z-index: 2; width: 12px; height: 12px; background: var(--viz-accent); box-shadow: 0 0 0 2px var(--viz-surface); }
 
-/* Table 2 as a bullet chart: a bar for AdaptFlow, a mark for the best baseline */
-.viz .key-bar { width: 16px; height: 9px; border-radius: 0 3px 3px 0; background: var(--viz-accent); }
-.viz .key-mark { width: 3px; height: 15px; border-radius: 1.5px; background: var(--viz-ink); margin: 0 3px; }
-.bul { --lab: 150px; --valw: 64px; --bestw: 128px; font-size: 13.5px; }
-.bul-row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--valw) var(--bestw); column-gap: 14px; align-items: center; min-height: 26px; border-radius: 6px; outline: none; }
-.bul-group .bul-row:hover, .bul-group .bul-row:focus-visible { background: rgba(42, 106, 219, .07); }
-.bul-group .bul-row:focus-visible { box-shadow: 0 0 0 2px var(--viz-ink); }
-.bul-fam { margin: 13px 0 3px; font: 600 13px/1.3 var(--text); color: var(--viz-ink); }
-.bul-label { padding-left: 12px; color: var(--viz-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bul-label code { font-size: 12px; }
-.bul-track { position: relative; height: 26px; margin: 0 10px 0 8px; border-right: 1px solid var(--viz-grid); background-image: linear-gradient(to right, var(--viz-grid) 1px, transparent 1px); background-size: 20% 100%; background-repeat: repeat-x; box-shadow: inset 1px 0 0 var(--viz-axis); }
-.bul-bar { position: absolute; left: 0; top: 50%; height: 10px; width: max(2px, calc(var(--v) / var(--max) * 100%)); translate: 0 -50%; border-radius: 0 3px 3px 0; background: var(--viz-accent); }
-.bul-mark { position: absolute; z-index: 2; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 3px; height: 18px; translate: -50% -50%; border-radius: 1.5px; background: var(--viz-ink); box-shadow: 0 0 0 1.5px var(--viz-surface); }
-.bul-val { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--viz-ink); }
-.bul-best { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-variant-numeric: tabular-nums; color: var(--viz-ink); }
-.bul-best b { flex: none; min-width: 1.7em; text-align: right; font-weight: 500; }
-.bul-best small { font-size: 11.5px; color: var(--viz-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bul-head { min-height: 22px; align-items: end; }
-.bul-head .bul-track { height: auto; border: 0; background: none; box-shadow: none; }
-.bul-head .bul-val, .bul-head .bul-best { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--viz-ink-2); line-height: 18px; }
-.bul-head .bul-val { justify-content: flex-end; }
-.bul-head em { font-style: normal; white-space: nowrap; }
-.bul-head .key { display: none; flex: none; }      /* the legend above carries the keys; phones show them here instead of the words */
+/* Table 2 as a dot plot: a dot for AdaptFlow, a thin bar for every baseline (the best one in ink, the others in gray) */
+.viz .key-tk { width: 3px; height: 16px; border-radius: 1.5px; margin: 0 3px; }
+.viz .key-tk-best { background: var(--viz-ink); }
+.viz .key-tk-other { width: 2px; height: 12px; background: #9ea5b8; }
+.tk { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); translate: -50% -50%; }
+.tk-other { width: 2px; height: 12px; border-radius: 1px; background: #9ea5b8; }
+.tk-best { z-index: 1; width: 3px; height: 21px; border-radius: 1.5px; background: var(--viz-ink); box-shadow: 0 0 0 1.5px var(--viz-surface); }
+.dots { --lab: 150px; --valw: 64px; --bestw: 128px; font-size: 13.5px; }
+.dots-row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--valw) var(--bestw); column-gap: 14px; align-items: center; min-height: 26px; border-radius: 6px; outline: none; }
+.dots-group .dots-row:hover, .dots-group .dots-row:focus-visible { background: rgba(42, 106, 219, .07); }
+.dots-group .dots-row:focus-visible { box-shadow: 0 0 0 2px var(--viz-ink); }
+.dots-fam { margin: 13px 0 3px; font: 600 13px/1.3 var(--text); color: var(--viz-ink); }
+.dots-label { padding-left: 12px; color: var(--viz-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dots-label code { font-size: 12px; }
+.dots-track { position: relative; height: 26px; margin: 0 10px 0 8px; border-right: 1px solid var(--viz-grid); background-image: linear-gradient(to right, var(--viz-grid) 1px, transparent 1px); background-size: 20% 100%; background-repeat: repeat-x; box-shadow: inset 1px 0 0 var(--viz-axis); }
+.dots-val { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--viz-ink); }
+.dots-best { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-variant-numeric: tabular-nums; color: var(--viz-ink); }
+.dots-best b { flex: none; min-width: 1.7em; text-align: right; font-weight: 500; }
+.dots-best small { font-size: 11.5px; color: var(--viz-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dots-head { min-height: 22px; align-items: end; }
+.dots-head .dots-track { height: auto; border: 0; background: none; box-shadow: none; }
+.dots-head .dots-val, .dots-head .dots-best { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--viz-ink-2); line-height: 18px; }
+.dots-head .dots-val { justify-content: flex-end; }
+.dots-head em { font-style: normal; white-space: nowrap; }
+.dots-head .key { display: none; flex: none; }      /* the legend above carries the keys; phones show them here instead of the words */
 
 /* Table 1 (dumbbells) and Table 3 (bars) as small multiples: one column per panel */
 .matrix-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -340,6 +335,25 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
 .foot-links a { color: var(--on-night); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .28); }
 .foot-links a:hover { border-bottom-color: var(--accent); }
 
+/* ------------------------------------------------------------ motion
+   Figures, charts and cards rise in when they scroll into view: class "reveal", to which shared.js adds "is-in".
+   The class "has-reveal" is set on <html> before the first paint (page.html) and is absent for reduced motion,
+   for screenshots (?static) and without the observer, so in those cases everything is simply there. */
+.has-reveal .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.has-reveal .reveal.is-in { opacity: 1; transform: none; }
+/* inside a chart the rows follow one after another (--i: the row's index) */
+.has-reveal .reveal .dots-group > *, .has-reveal .reveal .m-row:not(.m-head) { opacity: 0; transform: translateX(-14px); transition: opacity .5s ease-out, transform .5s ease-out; transition-delay: calc(var(--i, 0) * 22ms + 200ms); }
+.has-reveal .reveal.is-in .dots-group > *, .has-reveal .reveal.is-in .m-row:not(.m-head) { opacity: 1; transform: none; }
+/* the first screen comes in once, when the page opens */
+@keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.has-reveal .hero-text > * { animation: rise-in .8s cubic-bezier(.2, .7, .2, 1) both; }
+.has-reveal .hero-text > :nth-child(2) { animation-delay: .08s; }
+.has-reveal .hero-text > :nth-child(3) { animation-delay: .16s; }
+.has-reveal .hero-text > :nth-child(4) { animation-delay: .2s; }
+.has-reveal .hero-text > :nth-child(5) { animation-delay: .28s; }
+.has-reveal .hero-wall { animation: fade-in 1.3s ease-out .15s both; }
+
 /* ------------------------------------------------------------ smaller screens */
 @media (max-width: 1000px) {
   .top-nav { display: none; }
@@ -356,11 +370,6 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .hero-wall img { border-radius: 8px; }
   .hero-wall img:nth-child(n) { translate: none; }
   .top-in, .wrap, .foot-in { padding-inline: 22px; }
-  .hero-wall-clips { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; width: auto; min-width: 0; }
-  .hero-wall-clips .clip { border-radius: 10px; }
-  .hero-wall-clips .clip:nth-child(n) { translate: none; }
-  .hero-wall-clips .clip:nth-child(n+7) { display: none; }
-  .hero-wall-cap { order: 3; position: static; margin: 0 22px 40px; }
   .rollouts-row { flex-wrap: wrap; gap: 22px 12px; }
   .rollouts-row + .rollouts-row { margin-top: 22px; }
   .roll { flex: 0 0 calc(50% - 6px); max-width: none; }
@@ -384,15 +393,15 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .tasks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; }
   .env code { font-size: 10px; }
   .viz { --viz-bar: 16px; }
-  .bul { --lab: 104px; --valw: 26px; --bestw: 26px; font-size: 12.5px; }
-  .bul-row { column-gap: 8px; }
-  .bul-label { padding-left: 2px; }
-  .bul-label code { font-size: 10.5px; }
-  .bul-track { margin: 0 6px 0 2px; }
-  .bul-head em, .bul-best small { display: none; }
-  .bul-head .key { display: inline-block; }
-  .bul-best b { min-width: 0; flex: 1; }
-  .bul-head .bul-best { justify-content: flex-end; }
+  .dots { --lab: 104px; --valw: 26px; --bestw: 26px; font-size: 12.5px; }
+  .dots-row { column-gap: 8px; }
+  .dots-label { padding-left: 2px; }
+  .dots-label code { font-size: 10.5px; }
+  .dots-track { margin: 0 6px 0 2px; }
+  .dots-head em, .dots-best small { display: none; }
+  .dots-head .key { display: inline-block; }
+  .dots-best b { min-width: 0; flex: 1; }
+  .dots-head .dots-best { justify-content: flex-end; }
   .venue { font-size: 17px; padding: 9px 16px 9px 13px; }
   .overview-text { font-size: 17.5px; line-height: 1.6; }
   .matrix { --lab: 132px; --cellmin: 132px; }
