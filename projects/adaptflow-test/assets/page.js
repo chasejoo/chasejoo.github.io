@@ -25,6 +25,8 @@
           });
         }, { rootMargin: "120px 0px" });
         clips.forEach(function (v) { io.observe(v); });
+        // where autoplay is refused (for example a phone in low-power mode), a tap starts the clip
+        clips.forEach(function (v) { v.addEventListener("click", function () { if (!v.getAttribute("src")) { v.src = v.getAttribute("data-src"); } if (v.paused) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } } }); });
       }
     }
 
