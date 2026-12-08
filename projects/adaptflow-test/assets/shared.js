@@ -80,14 +80,22 @@
       addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
     }
 
-    // --- scroll reveal for elements with class "reveal" (skipped for screenshots and reduced motion)
-    var rev = doc.querySelectorAll(".reveal");
+    // --- scroll reveal for elements with class "reveal" (and chart row groups, class "reveal-rows");
+    //     skipped for screenshots and reduced motion. An element starts once a clear part of it is on screen
+    //     (40% of its height, or a quarter of the window for tall ones), so that the motion is actually seen;
+    //     what already lies above the window is shown at once.
+    var rev = doc.querySelectorAll(".reveal, .reveal-rows");
     var calm = STATIC || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (rev.length && !calm) {
       root.classList.add("has-reveal"); window.__reveal = true;
+      var steps = []; for (var k = 0; k <= 40; k++) { steps.push(k / 40); }
       var io2 = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io2.unobserve(en.target); } });
-      }, { rootMargin: "0px 0px -8% 0px" });
+        entries.forEach(function (en) {
+          var box = en.boundingClientRect, seen = en.intersectionRect.height;
+          var enough = en.isIntersecting && seen >= Math.min(box.height * 0.4, innerHeight * 0.25) - 1;
+          if (enough || box.bottom < 0) { en.target.classList.add("is-in"); io2.unobserve(en.target); }
+        });
+      }, { threshold: steps });
       rev.forEach(function (el) { io2.observe(el); });
     }
 

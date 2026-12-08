@@ -1,5 +1,5 @@
 /* AdaptFlow project page (base: mockup A1 "Midnight acts").
-   Dark hero beside a wall of rollout clips, then full-width bands that alternate between night,
+   Dark hero beside a wall of OGBench environment pictures, then full-width bands that alternate between night,
    white and a cool tint. Sora for display, Inter for reading, one sky-blue accent. */
 
 :root {
@@ -71,10 +71,13 @@ h1 { margin: 0 0 34px; font-family: var(--display); font-weight: 400; }
 .btn.is-soon:hover { background: none; border-color: rgba(255, 255, 255, .26); }
 .btn.is-soon small { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-/* the wall: the 18 environments of the AdaptFlow evaluation, one column per task family (4, 5, 5 and 4 tiles);
-   its width also follows the window height, so that all five rows stay on the first screen */
-.hero-wall { position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: min(40vw, 540px, calc((100vh - 176px) * .8 + 36px)); min-width: 300px; translate: 0 -46%; display: flex; align-items: center; gap: 12px; }
-.hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+/* the wall: ten of the 18 environments of the AdaptFlow evaluation in three columns (3, 4 and 3 tiles, centred, so the
+   middle column reaches half a tile further up and down); the wall fades into the background at its top and bottom.
+   Its width also follows the window height, so that it stays on the first screen. */
+.hero-wall { --g: 12px; position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: max(300px, min(40vw, 540px, calc((100vh - 44px) * .75))); translate: 0 -48%;
+  display: flex; align-items: center; gap: var(--g);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 21%, #000 79%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 21%, #000 79%, transparent 100%); }
+.hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--g); }
 .hero-wall img { width: 100%; aspect-ratio: 1; border-radius: 12px; background: #11152a; }
 
 /* ------------------------------------------------------------ bands */
@@ -342,20 +345,21 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
    Figures, charts and cards rise in when they scroll into view: class "reveal", to which shared.js adds "is-in".
    The class "has-reveal" is set on <html> before the first paint (page.html) and is absent for reduced motion,
    for screenshots (?static) and without the observer, so in those cases everything is simply there. */
-.has-reveal .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.has-reveal .reveal { opacity: 0; transform: translateY(44px); transition: opacity 1.2s cubic-bezier(.4, 0, .25, 1), transform 1.3s cubic-bezier(.22, .61, .36, 1); transition-delay: var(--d, 0ms); }
 .has-reveal .reveal.is-in { opacity: 1; transform: none; }
-/* inside a chart the rows follow one after another (--i: the row's index) */
-.has-reveal .reveal .dots-group > *, .has-reveal .reveal .m-row:not(.m-head) { opacity: 0; transform: translateX(-14px); transition: opacity .5s ease-out, transform .5s ease-out; transition-delay: calc(var(--i, 0) * 22ms + 200ms); }
-.has-reveal .reveal.is-in .dots-group > *, .has-reveal .reveal.is-in .m-row:not(.m-head) { opacity: 1; transform: none; }
+/* inside a chart the rows follow one after another (--i: the row's index; --i0: the first index of its group).
+   The groups of the long dot plot (class "reveal-rows") start on their own, when they come into view. */
+.has-reveal .reveal-rows > *, .has-reveal .reveal .m-row:not(.m-head) { opacity: 0; transform: translateX(-22px); transition: opacity .8s ease-out, transform .9s cubic-bezier(.22, .61, .36, 1); transition-delay: calc((var(--i, 0) - var(--i0, 0)) * 55ms + 250ms); }
+.has-reveal .reveal-rows.is-in > *, .has-reveal .reveal.is-in .m-row:not(.m-head) { opacity: 1; transform: none; }
 /* the first screen comes in once, when the page opens */
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.has-reveal .hero-text > * { animation: rise-in .8s cubic-bezier(.2, .7, .2, 1) both; }
-.has-reveal .hero-text > :nth-child(2) { animation-delay: .08s; }
-.has-reveal .hero-text > :nth-child(3) { animation-delay: .16s; }
-.has-reveal .hero-text > :nth-child(4) { animation-delay: .2s; }
-.has-reveal .hero-text > :nth-child(5) { animation-delay: .28s; }
-.has-reveal .hero-wall { animation: fade-in 1.3s ease-out .15s both; }
+.has-reveal .hero-text > * { animation: rise-in 1s cubic-bezier(.22, .61, .36, 1) both; }
+.has-reveal .hero-text > :nth-child(2) { animation-delay: .12s; }
+.has-reveal .hero-text > :nth-child(3) { animation-delay: .24s; }
+.has-reveal .hero-text > :nth-child(4) { animation-delay: .3s; }
+.has-reveal .hero-text > :nth-child(5) { animation-delay: .42s; }
+.has-reveal .hero-wall { animation: fade-in 1.8s ease-out .25s both; }
 
 /* ------------------------------------------------------------ smaller screens */
 @media (max-width: 1000px) {
@@ -369,9 +373,13 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-in { order: 1; padding: 112px 22px 36px; }
   .hero-text { max-width: none; }
-  .hero-wall { order: 2; position: static; translate: none; width: auto; min-width: 0; margin: 0 22px 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  /* the wall becomes two rows of five, set like bricks, that run off both sides of the screen and fade there
+     (--m: a tile's place when the rows are filled column by column; --r: 0 upper row, 1 lower row) */
+  .hero-wall { --g: 8px; order: 2; position: static; translate: none; width: auto; margin: 0 -18vw 46px;
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: minmax(0, 1fr);
+    -webkit-mask-image: linear-gradient(90deg, transparent 14.5%, #000 32%, #000 68%, transparent 85.5%); mask-image: linear-gradient(90deg, transparent 14.5%, #000 32%, #000 68%, transparent 85.5%); }
   .hero-col { display: contents; }
-  .hero-wall img { border-radius: 8px; }
+  .hero-wall img { order: var(--m); border-radius: 8px; translate: calc((var(--r) - .5) * (50% + var(--g) / 2)) 0; }
   .top-in, .wrap, .foot-in { padding-inline: 22px; }
   .rollouts-row { flex-wrap: wrap; gap: 22px 12px; }
   .rollouts-row + .rollouts-row { margin-top: 22px; }
@@ -406,6 +414,7 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .dots-best b { min-width: 0; flex: 1; }
   .dots-head .dots-best { justify-content: flex-end; }
   .venue { font-size: 17px; padding: 9px 16px 9px 13px; }
+  .h1-main { font-size: min(58px, 16.4vw); }
   .overview-text { font-size: 17.5px; line-height: 1.6; }
   .matrix { --lab: 132px; --cellmin: 132px; }
   .m-row { column-gap: 14px; }
@@ -414,6 +423,10 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .abm { --lab: 104px; --cellmin: 104px; }
   .roll-name code { font-size: 11px; }
   .viz-rowlabel { max-width: 7.2em; }
-  .hero-links .btn { height: 46px; padding: 0 18px; }
+  /* Paper, Code and BibTeX stay on one line: the buttons shrink with the screen */
+  .hero-links { flex-wrap: nowrap; gap: clamp(6px, 2vw, 9px); }
+  .hero-links .btn { height: clamp(38px, 11vw, 44px); padding: 0 clamp(9px, 3.6vw, 15px); gap: clamp(5px, 1.8vw, 8px); font-size: clamp(11.5px, 3.7vw, 14.5px); white-space: nowrap; }
+  .hero-links .btn .ic { width: clamp(14px, 4.1vw, 16px); height: clamp(14px, 4.1vw, 16px); }
+  .hero-links .btn.is-soon small { font-size: clamp(8.5px, 2.6vw, 10.5px); letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

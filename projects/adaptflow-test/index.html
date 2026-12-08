@@ -42,30 +42,20 @@
 <section class="hero" id="top">
   <div class="hero-wall" aria-hidden="true">
     <div class="hero-col">
-      <img src="assets/img/envs/antmaze-medium.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/antmaze-large.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/antmaze-giant.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/antmaze-teleport.webp" alt="" width="512" height="512">
+      <img src="assets/img/envs/cube-double.webp" alt="" width="512" height="512" style="--m: 4; --r: 0">
+      <img src="assets/img/envs/antmaze-large.webp" alt="" width="512" height="512" style="--m: 3; --r: 1">
+      <img src="assets/img/envs/puzzle-4x4.webp" alt="" width="512" height="512" style="--m: 2; --r: 0">
     </div>
     <div class="hero-col">
-      <img src="assets/img/envs/humanoidmaze-medium.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/humanoidmaze-large.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/humanoidmaze-giant.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/antsoccer-arena.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/antsoccer-medium.webp" alt="" width="512" height="512">
+      <img src="assets/img/envs/antmaze-teleport.webp" alt="" width="512" height="512" style="--m: 1; --r: 1">
+      <img src="assets/img/envs/humanoidmaze-medium.webp" alt="" width="512" height="512" style="--m: 5; --r: 1">
+      <img src="assets/img/envs/scene.webp" alt="" width="512" height="512" style="--m: 6; --r: 0">
+      <img src="assets/img/envs/antmaze-giant.webp" alt="" width="512" height="512" style="--m: 9; --r: 1">
     </div>
     <div class="hero-col">
-      <img src="assets/img/envs/cube-single.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/cube-double.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/cube-triple.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/cube-quadruple.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/scene.webp" alt="" width="512" height="512">
-    </div>
-    <div class="hero-col">
-      <img src="assets/img/envs/puzzle-3x3.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/puzzle-4x4.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/puzzle-4x5.webp" alt="" width="512" height="512">
-      <img src="assets/img/envs/puzzle-4x6.webp" alt="" width="512" height="512">
+      <img src="assets/img/envs/cube-quadruple.webp" alt="" width="512" height="512" style="--m: 0; --r: 0">
+      <img src="assets/img/envs/antsoccer-arena.webp" alt="" width="512" height="512" style="--m: 7; --r: 1">
+      <img src="assets/img/envs/puzzle-4x6.webp" alt="" width="512" height="512" style="--m: 8; --r: 0">
     </div>
   </div>
   <div class="hero-in">
@@ -106,7 +96,7 @@
         <h3>Goals can contain task-irrelevant information.</h3>
         <p>This motivates learning structured latent representations that encode task-relevant information and state–goal relationships.</p>
       </article>
-      <article class="card reveal" style="--d: 110ms">
+      <article class="card reveal" style="--d: 200ms">
         <p class="card-id">C2</p>
         <h3>The decision-relevant context of a fixed goal shifts as the state evolves.</h3>
         <p>When the modulation parameters are derived from <span class="math">\(g\)</span> alone, the resulting scale and shift operations remain unchanged as <span class="math">\(s\)</span> evolves, which may make context-dependent behavior harder to learn.</p>
@@ -121,11 +111,11 @@
           <img src="assets/img/diagnosis1.svg" alt="Optimal actions used as behavioral cloning targets." width="159" height="159">
           <p class="diag-label"><span class="tag">(a)</span> Optimal actions</p>
         </div>
-        <div class="diag-panel reveal" style="--d: 110ms">
+        <div class="diag-panel reveal" style="--d: 200ms">
           <img src="assets/img/diagnosis2.svg" alt="Deriving the modulation parameters from g alone yields a suboptimal action field." width="159" height="159">
           <p class="diag-label"><span class="tag">(b)</span> Modulation using <span class="math">\(g\)</span> only</p>
         </div>
-        <div class="diag-panel reveal" style="--d: 220ms">
+        <div class="diag-panel reveal" style="--d: 400ms">
           <img src="assets/img/diagnosis3.svg" alt="Deriving the parameters jointly from s and g instead yields an action field closer to the optimal one." width="159" height="159">
           <p class="diag-label"><span class="tag">(c)</span> Modulation using both <span class="math">\(s\)</span> and <span class="math">\(g\)</span></p>
         </div>
@@ -149,7 +139,7 @@
     <figure class="wide fig">
       <div class="pair">
         <div class="pair-a reveal"><img src="assets/img/InContext.svg" alt="Diagram of in-context goal conditioning: the state s and the goal representation psi(g) both enter the policy backbone at its input." width="147" height="186"><p class="pair-label"><span class="tag">(a)</span> In-context goal conditioning</p></div>
-        <div class="pair-b reveal" style="--d: 130ms"><img src="assets/img/SAGC.svg" alt="Diagram of State-Anchored Goal Conditioning: the modulation generator derives scale and shift parameters from the state and goal representations and modulates the features of the policy backbone." width="386" height="186"><p class="pair-label"><span class="tag">(b)</span> State-Anchored Goal Conditioning</p></div>
+        <div class="pair-b reveal" style="--d: 260ms"><img src="assets/img/SAGC.svg" alt="Diagram of State-Anchored Goal Conditioning: the modulation generator derives scale and shift parameters from the state and goal representations and modulates the features of the policy backbone." width="386" height="186"><p class="pair-label"><span class="tag">(b)</span> State-Anchored Goal Conditioning</p></div>
       </div>
     </figure>
     <div class="col prose">
@@ -185,8 +175,8 @@
     </div>
     <ol class="wide steps">
       <li class="reveal" style="--d: 0ms"><span class="steps-n" aria-hidden="true">i</span><h4>Value-aware representation learning</h4><p>AdaptFlow jointly learns the encoders <span class="math">\(\phi\)</span> and <span class="math">\(\psi\)</span> by bootstrapping a goal-conditioned value function&nbsp;<span class="math">\(V(\phi(s), \psi(g))\)</span>.</p></li>
-      <li class="reveal" style="--d: 90ms"><span class="steps-n" aria-hidden="true">ii</span><h4>Distillation into the critic</h4><p>To align the critic with the goal-conditioned value function learned through representation learning, we distill the goal-conditioned value function into the critic.</p></li>
-      <li class="reveal" style="--d: 180ms"><span class="steps-n" aria-hidden="true">iii</span><h4>Policy learning with flow matching</h4><p>We employ the conditional flow policy&nbsp;<span class="math">\(\pi_\theta\)</span> and a one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> induced by a learned one-step generator&nbsp;<span class="math">\(\mu_\omega\)</span>. The one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> is trained by distillation from <span class="math">\(\pi_\theta\)</span> along with <span class="nw"><span class="math">\(Q\)</span>-value</span> maximization. At inference time, we use the one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> to generate actions in a single forward pass.</p></li>
+      <li class="reveal" style="--d: 180ms"><span class="steps-n" aria-hidden="true">ii</span><h4>Distillation into the critic</h4><p>To align the critic with the goal-conditioned value function learned through representation learning, we distill the goal-conditioned value function into the critic.</p></li>
+      <li class="reveal" style="--d: 360ms"><span class="steps-n" aria-hidden="true">iii</span><h4>Policy learning with flow matching</h4><p>We employ the conditional flow policy&nbsp;<span class="math">\(\pi_\theta\)</span> and a one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> induced by a learned one-step generator&nbsp;<span class="math">\(\mu_\omega\)</span>. The one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> is trained by distillation from <span class="math">\(\pi_\theta\)</span> along with <span class="nw"><span class="math">\(Q\)</span>-value</span> maximization. At inference time, we use the one-step policy&nbsp;<span class="math">\(\pi_\omega\)</span> to generate actions in a single forward pass.</p></li>
     </ol>
   </div>
 </section>
@@ -206,13 +196,13 @@
 <span class="roll-goal"><img src="assets/video/g-cube-double-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
           <p class="roll-name"><code>cube-double-play-v0</code></p>
         </div>
-        <div class="roll reveal" style="--ar: 1.0; --d: 110ms">
+        <div class="roll reveal" style="--ar: 1.0; --d: 180ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-scene-play.jpg" data-src="assets/video/g-scene-play.mp4" aria-label="AdaptFlow policy on scene-play-v0"></video>
 <span class="roll-goal"><img src="assets/video/g-scene-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
           <p class="roll-name"><code>scene-play-v0</code><span class="roll-speed">4&times; speed</span></p>
         </div>
-        <div class="roll reveal" style="--ar: 1.0; --d: 220ms">
+        <div class="roll reveal" style="--ar: 1.0; --d: 360ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-puzzle-4x4-play.jpg" data-src="assets/video/g-puzzle-4x4-play.mp4" aria-label="AdaptFlow policy on puzzle-4x4-play-v0"></video>
 <span class="roll-goal"><img src="assets/video/g-puzzle-4x4-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
@@ -226,13 +216,13 @@
           </div>
           <p class="roll-name"><code>humanoidmaze-large-navigate-v0</code><span class="roll-speed">5&times; speed</span></p>
         </div>
-        <div class="roll reveal is-wide" style="--ar: 1.3793; --d: 110ms">
+        <div class="roll reveal is-wide" style="--ar: 1.3793; --d: 180ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="640" height="464" poster="assets/video/g-antmaze-giant-navigate.jpg" data-src="assets/video/g-antmaze-giant-navigate.mp4" aria-label="AdaptFlow policy on antmaze-giant-navigate-v0"></video>
           </div>
           <p class="roll-name"><code>antmaze-giant-navigate-v0</code><span class="roll-speed">11&times; speed</span></p>
         </div>
-        <div class="roll reveal" style="--ar: 1.0; --d: 220ms">
+        <div class="roll reveal" style="--ar: 1.0; --d: 360ms">
           <div class="roll-frame">
             <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-antsoccer-arena-navigate.jpg" data-src="assets/video/g-antsoccer-arena-navigate.mp4" aria-label="AdaptFlow policy on antsoccer-arena-navigate-v0"></video>
           </div>
@@ -487,7 +477,7 @@
 </div>
 <div class="dots">
 <div class="dots-row dots-head" aria-hidden="true"><span class="dots-label"></span><div class="dots-track"><div class="ax" aria-hidden="true"><span style="--x:0">0</span><span style="--x:20">20</span><span style="--x:40">40</span><span style="--x:60">60</span><span style="--x:80">80</span><span style="--x:100">100</span></div></div><span class="dots-val"><i class="key key-dot key-accent"></i><em>AdaptFlow</em></span><span class="dots-best"><i class="key key-tk key-tk-best"></i><em>Best baseline</em></span></div>
-<div class="dots-group" role="group" aria-label="antmaze">
+<div class="dots-group reveal-rows" role="group" aria-label="antmaze" style="--i0:0">
 <div class="dots-fam" style="--i:0">antmaze</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="antmaze-medium-navigate-v0: AdaptFlow 95 plus or minus 1 percent; best baseline HIQL, 96 percent" data-tip="{&quot;t&quot;:&quot;antmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;HIQL&quot;,&quot;96 ± 1&quot;,0],[&quot;AdaptFlow&quot;,&quot;95 ± 1&quot;,1],[&quot;CRL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;95 ± 1&quot;,0],[&quot;QRL&quot;,&quot;88 ± 3&quot;,0],[&quot;GCIVL&quot;,&quot;72 ± 8&quot;,0],[&quot;GCIQL&quot;,&quot;71 ± 4&quot;,0],[&quot;GCBC&quot;,&quot;29 ± 4&quot;,0]]}" style="--i:0">
 <span class="dots-label"><code>medium-navigate</code></span>
@@ -538,7 +528,7 @@
 <span class="dots-best"><b>39</b><small>GCIVL</small></span>
 </div>
 </div>
-<div class="dots-group" role="group" aria-label="humanoidmaze">
+<div class="dots-group reveal-rows" role="group" aria-label="humanoidmaze" style="--i0:8">
 <div class="dots-fam" style="--i:8">humanoidmaze</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="humanoidmaze-medium-navigate-v0: AdaptFlow 96 plus or minus 1 percent; best baseline CGCIVL, 91 percent" data-tip="{&quot;t&quot;:&quot;humanoidmaze-medium-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;96 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;91 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;89 ± 2&quot;,0],[&quot;CRL&quot;,&quot;60 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;27 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;24 ± 2&quot;,0],[&quot;QRL&quot;,&quot;21 ± 8&quot;,0],[&quot;GCBC&quot;,&quot;8 ± 2&quot;,0]]}" style="--i:8">
 <span class="dots-label"><code>medium-navigate</code></span>
@@ -577,7 +567,7 @@
 <span class="dots-best"><b>3</b><small>HIQL</small></span>
 </div>
 </div>
-<div class="dots-group" role="group" aria-label="antsoccer">
+<div class="dots-group reveal-rows" role="group" aria-label="antsoccer" style="--i0:14">
 <div class="dots-fam" style="--i:14">antsoccer</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="antsoccer-arena-navigate-v0: AdaptFlow 71 plus or minus 2 percent; best baseline HIQL, 58 percent" data-tip="{&quot;t&quot;:&quot;antsoccer-arena-navigate-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;71 ± 2&quot;,1],[&quot;HIQL&quot;,&quot;58 ± 2&quot;,0],[&quot;GCIQL&quot;,&quot;50 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;47 ± 3&quot;,0],[&quot;CRL&quot;,&quot;23 ± 2&quot;,0],[&quot;QRL&quot;,&quot;8 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:14">
 <span class="dots-label"><code>arena-navigate</code></span>
@@ -604,7 +594,7 @@
 <span class="dots-best"><b>4</b><small>HIQL</small></span>
 </div>
 </div>
-<div class="dots-group" role="group" aria-label="cube">
+<div class="dots-group reveal-rows" role="group" aria-label="cube" style="--i0:18">
 <div class="dots-fam" style="--i:18">cube</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="cube-single-play-v0: AdaptFlow 93 plus or minus 1 percent; best baseline CGCIVL, 84 percent" data-tip="{&quot;t&quot;:&quot;cube-single-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;93 ± 1&quot;,1],[&quot;CGCIVL&quot;,&quot;84 ± 4&quot;,0],[&quot;GCIQL&quot;,&quot;68 ± 6&quot;,0],[&quot;GCIVL&quot;,&quot;53 ± 4&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;HIQL&quot;,&quot;15 ± 3&quot;,0],[&quot;GCBC&quot;,&quot;6 ± 2&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:18">
 <span class="dots-label"><code>single-play</code></span>
@@ -631,7 +621,7 @@
 <span class="dots-best"><b>0</b><small>7 baselines</small></span>
 </div>
 </div>
-<div class="dots-group" role="group" aria-label="scene">
+<div class="dots-group reveal-rows" role="group" aria-label="scene" style="--i0:22">
 <div class="dots-fam" style="--i:22">scene</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="scene-play-v0: AdaptFlow 82 plus or minus 2 percent; best baseline CGCIVL, 77 percent" data-tip="{&quot;t&quot;:&quot;scene-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;82 ± 2&quot;,1],[&quot;CGCIVL&quot;,&quot;77 ± 5&quot;,0],[&quot;GCIQL&quot;,&quot;51 ± 4&quot;,0],[&quot;GCIVL&quot;,&quot;42 ± 4&quot;,0],[&quot;HIQL&quot;,&quot;38 ± 3&quot;,0],[&quot;CRL&quot;,&quot;19 ± 2&quot;,0],[&quot;GCBC&quot;,&quot;5 ± 1&quot;,0],[&quot;QRL&quot;,&quot;5 ± 1&quot;,0]]}" style="--i:22">
 <span class="dots-label"><code>play</code></span>
@@ -640,7 +630,7 @@
 <span class="dots-best"><b>77</b><small>CGCIVL</small></span>
 </div>
 </div>
-<div class="dots-group" role="group" aria-label="puzzle">
+<div class="dots-group reveal-rows" role="group" aria-label="puzzle" style="--i0:23">
 <div class="dots-fam" style="--i:23">puzzle</div>
 <div class="dots-row" tabindex="0" role="img" aria-label="puzzle-3x3-play-v0: AdaptFlow 100 plus or minus 0 percent; best baseline GCIQL, 95 percent" data-tip="{&quot;t&quot;:&quot;puzzle-3x3-play-v0&quot;,&quot;r&quot;:[[&quot;AdaptFlow&quot;,&quot;100 ± 0&quot;,1],[&quot;GCIQL&quot;,&quot;95 ± 1&quot;,0],[&quot;CGCIVL&quot;,&quot;13 ± 3&quot;,0],[&quot;HIQL&quot;,&quot;12 ± 2&quot;,0],[&quot;GCIVL&quot;,&quot;6 ± 1&quot;,0],[&quot;CRL&quot;,&quot;3 ± 1&quot;,0],[&quot;GCBC&quot;,&quot;2 ± 0&quot;,0],[&quot;QRL&quot;,&quot;1 ± 0&quot;,0]]}" style="--i:23">
 <span class="dots-label"><code>3x3-play</code></span>
