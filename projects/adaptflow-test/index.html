@@ -204,28 +204,17 @@
       <h2>Experiments on OGBench</h2>
       <p>We evaluate SAGC and AdaptFlow on OGBench, which includes diverse locomotion and manipulation tasks. We report results averaged over 8 random seeds for the main experiments and over 4 random seeds for the ablation studies and additional experiments.</p>
     </div>
-    <div class="tasks">
-<figure class="env"><img src="assets/img/envs/pointmaze-medium.webp" alt="OGBench pointmaze-medium environment" width="512" height="512"><figcaption><code>pointmaze-<wbr>medium</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/pointmaze-large.webp" alt="OGBench pointmaze-large environment" width="512" height="512"><figcaption><code>pointmaze-<wbr>large</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antsoccer-arena.webp" alt="OGBench antsoccer-arena environment" width="512" height="512"><figcaption><code>antsoccer-<wbr>arena</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antsoccer-medium.webp" alt="OGBench antsoccer-medium environment" width="512" height="512"><figcaption><code>antsoccer-<wbr>medium</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antmaze-medium.webp" alt="OGBench antmaze-medium environment" width="512" height="512"><figcaption><code>antmaze-<wbr>medium</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antmaze-large.webp" alt="OGBench antmaze-large environment" width="512" height="512"><figcaption><code>antmaze-<wbr>large</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antmaze-giant.webp" alt="OGBench antmaze-giant environment" width="512" height="512"><figcaption><code>antmaze-<wbr>giant</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/antmaze-teleport.webp" alt="OGBench antmaze-teleport environment" width="512" height="512"><figcaption><code>antmaze-<wbr>teleport</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/humanoidmaze-medium.webp" alt="OGBench humanoidmaze-medium environment" width="512" height="512"><figcaption><code>humanoidmaze-<wbr>medium</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/humanoidmaze-large.webp" alt="OGBench humanoidmaze-large environment" width="512" height="512"><figcaption><code>humanoidmaze-<wbr>large</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/humanoidmaze-giant.webp" alt="OGBench humanoidmaze-giant environment" width="512" height="512"><figcaption><code>humanoidmaze-<wbr>giant</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/scene.webp" alt="OGBench scene environment" width="512" height="512"><figcaption><code>scene</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/cube-single.webp" alt="OGBench cube-single environment" width="512" height="512"><figcaption><code>cube-<wbr>single</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/cube-double.webp" alt="OGBench cube-double environment" width="512" height="512"><figcaption><code>cube-<wbr>double</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/cube-triple.webp" alt="OGBench cube-triple environment" width="512" height="512"><figcaption><code>cube-<wbr>triple</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/cube-quadruple.webp" alt="OGBench cube-quadruple environment" width="512" height="512"><figcaption><code>cube-<wbr>quadruple</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/puzzle-3x3.webp" alt="OGBench puzzle-3x3 environment" width="512" height="512"><figcaption><code>puzzle-<wbr>3x3</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/puzzle-4x4.webp" alt="OGBench puzzle-4x4 environment" width="512" height="512"><figcaption><code>puzzle-<wbr>4x4</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/puzzle-4x5.webp" alt="OGBench puzzle-4x5 environment" width="512" height="512"><figcaption><code>puzzle-<wbr>4x5</code></figcaption></figure>
-<figure class="env"><img src="assets/img/envs/puzzle-4x6.webp" alt="OGBench puzzle-4x6 environment" width="512" height="512"><figcaption><code>puzzle-<wbr>4x6</code></figcaption></figure>
-    </div>
+    <figure class="rollouts" id="rollouts">
+      <div class="rollouts-row">
+        <div class="roll" style="--ar: 1.0">
+          <div class="roll-frame">
+            <video class="clip " muted loop playsinline preload="none" width="480" height="480" poster="assets/video/g-cube-double-play.jpg" data-src="assets/video/g-cube-double-play.mp4" aria-label="AdaptFlow policy on cube-double-play-v0"></video>
+<span class="roll-goal"><img src="assets/video/g-cube-double-play-goal.jpg" alt="Goal of this episode" width="200" height="200"><i>Goal</i></span>          </div>
+          <p class="roll-name"><code>cube-double-play-v0</code></p>
+        </div>
+      </div>
+      <figcaption>Successful evaluation episodes of AdaptFlow policies trained with the official code (1M steps, one seed). For the manipulation tasks the inset shows the goal state.</figcaption>
+    </figure>
   </div>
 </section>
 
