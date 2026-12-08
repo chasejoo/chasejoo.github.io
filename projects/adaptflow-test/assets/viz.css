@@ -1,0 +1,106 @@
+/* Shared chart + table mechanics. A design sets the --viz-* and --tbl-* variables (and may restyle
+   the frame around a chart); the mark specs below stay the same in every design:
+   thin bars (<= 24px), 4px rounded data-end and a square baseline, a 2px surface gap between
+   touching bars, solid hairline grid, values and labels in text ink (never in the series colour). */
+
+.viz {
+  --viz-surface: #ffffff;
+  --viz-ink: #191919;
+  --viz-ink-2: #666666;
+  --viz-grid: #e7e7e7;
+  --viz-axis: #c2c2c2;
+  --viz-accent: #257de0;
+  --viz-muted: #b4b4b4;
+  --viz-bar: 16px;
+  --viz-pad: 2.6em;          /* room right of the scale for the value at the bar tip */
+  margin: 0;
+  color: var(--viz-ink);
+}
+.viz-title { font-weight: 600; margin: 0 0 .5em; color: var(--viz-ink); text-wrap: balance; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 1em; color: var(--viz-ink-2); font-size: .86em; }
+.viz-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.viz .key { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.viz .key-accent { background: var(--viz-accent); }
+.viz .key-muted { background: var(--viz-muted); }
+
+.viz-plot { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); column-gap: 16px; row-gap: 16px; align-items: center; }
+.viz-rowlabel { grid-column: 1; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; font-size: .9em; max-width: 11.5em; }
+.viz-rowlabel b { font-weight: 600; color: var(--viz-ink); }
+.viz-rowlabel span { color: var(--viz-ink-2); font-size: .88em; }
+.viz-abl .viz-rowlabel b { font-weight: 500; color: var(--viz-ink-2); }
+.viz-abl .viz-rowlabel.is-full b { font-weight: 650; color: var(--viz-ink); }
+.viz-bars, .viz-grid, .viz-axis { grid-column: 2; min-width: 0; }
+.viz-track { position: relative; width: calc(100% - var(--viz-pad)); }
+.viz-bars .viz-track { display: flex; flex-direction: column; gap: 2px; }        /* 2px surface gap */
+.viz-grid { align-self: stretch; margin: -8px 0; position: relative; pointer-events: none; }
+.viz-grid .viz-track { height: 100%; }
+.viz-grid i { position: absolute; top: 0; bottom: 0; left: calc(var(--x) / var(--max) * 100%); width: 1px; background: var(--viz-grid); }
+.viz-grid i:first-child { background: var(--viz-axis); }
+.viz-axis { color: var(--viz-ink-2); font-size: .78em; font-variant-numeric: tabular-nums; height: 1.2em; margin-top: -6px; }
+.viz-axis span { position: absolute; left: calc(var(--x) / var(--max) * 100%); transform: translateX(-50%); }
+.viz-axis span:first-child { transform: none; }
+
+.bar { position: relative; height: var(--viz-bar); width: max(2px, calc(var(--v) / var(--max) * 100%)); border-radius: 0 4px 4px 0; outline: none; z-index: 1; }
+.bar::before { content: ""; position: absolute; inset: -5px -8px -5px 0; }                 /* hit area larger than the mark */
+.bar-accent { background: var(--viz-accent); }
+.bar-muted { background: var(--viz-muted); }
+.bar-val { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); padding-left: 7px; font-size: .82em; font-weight: 600; color: var(--viz-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar:hover, .bar:focus-visible { filter: brightness(1.12) saturate(1.05); }
+.bar:focus-visible { box-shadow: 0 0 0 2px var(--viz-surface), 0 0 0 4px var(--viz-ink); }
+
+.viz-tip { position: fixed; z-index: 1000; pointer-events: none; padding: 7px 10px; border-radius: 8px; background: #16181d; color: #fff; font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.22); opacity: 0; transform: translateY(2px); transition: opacity .12s, transform .12s; max-width: 240px; }
+.viz-tip.is-on { opacity: 1; transform: none; }
+.viz-tip b { display: block; font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums; }
+.viz-tip span { color: #c9ccd3; }
+
+/* ---------------------------------------------------------------- result tables */
+.tablescroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tablescroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+table.res {
+  --tbl-ink: #191919; --tbl-ink-2: #6b6b6b; --tbl-rule: #e3e3e3; --tbl-rule-strong: #1f1f1f;
+  --tbl-hl: rgba(37, 125, 224, .10); --tbl-ours: rgba(0, 0, 0, .03);
+  border-collapse: collapse; width: 100%; min-width: 720px; font-size: .86rem; line-height: 1.3; color: var(--tbl-ink);
+  font-variant-numeric: tabular-nums;
+}
+table.res th, table.res td { padding: .46em .6em; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--tbl-rule); }
+table.res thead th { font-weight: 600; font-size: .92em; color: var(--tbl-ink); border-bottom: 1px solid var(--tbl-rule-strong); vertical-align: bottom; }
+table.res thead tr:first-child th[colspan] { border-bottom: 1px solid var(--tbl-rule); }
+table.res th.task { text-align: left; font-weight: 400; }
+table.res thead th.task { font-weight: 600; }
+table.res code { font-size: .93em; }
+table.res .v { display: inline-block; min-width: 1.9em; text-align: right; }
+table.res .sd { display: inline-block; min-width: 2.3em; text-align: left; font-size: .76em; color: var(--tbl-ink-2); padding-left: .25em; }
+table.res .dg { color: var(--tbl-ink-2); font-size: .85em; margin-right: 2px; line-height: 0; }
+table.res td.is-dagger .v { color: var(--tbl-ink-2); }
+table.res td.is-best .v { font-weight: 750; }
+table.res td.is-hl { background: var(--tbl-hl); }
+table.res td.is-missing { color: var(--tbl-ink-2); }
+table.res .ours { background: var(--tbl-ours); }
+table.res td.is-hl.ours { background: var(--tbl-hl); }
+table.res tr.avg th, table.res tr.avg td { border-top: 1px solid var(--tbl-rule-strong); border-bottom: 0; font-weight: 600; }
+table.res tr.avg .v { font-weight: 700; }
+table.res tbody[hidden] { display: none; }
+/* with collapsed borders the upper cell wins a tie, so separators are drawn as the bottom border of the row above */
+table.res tr.kind-end > * { border-bottom-color: var(--tbl-rule-mid, #c4c8d2); }                 /* navigate | stitch */
+table.res.res-af tbody:not(:last-child) tr:last-child > * { border-bottom: 1px solid var(--tbl-rule-strong); }   /* task family */
+table.res tr:has(+ tr.avg) > * { border-bottom: 1px solid var(--tbl-rule-strong); }
+table.res tbody:last-child tr:last-child > * { border-bottom-color: transparent; }
+
+/* phones: the task names stay in view while the method columns scroll sideways.
+   Set --tbl-surface to the colour behind the table if it is not white. */
+@media (max-width: 720px) {
+  table.res { font-size: .76rem; min-width: 640px; }
+  table.res th, table.res td { padding: .46em .42em; }
+  table.res th.task { position: sticky; left: 0; z-index: 2; background: var(--tbl-surface, #fff); box-shadow: 1px 0 0 var(--tbl-rule-mid, #c4c8d2); }
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.tab { font: inherit; cursor: pointer; min-height: 36px; }
+
+/* math */
+.nw { white-space: nowrap; }                                   /* formula + adjacent punctuation stay together */
+.math .katex { font-size: var(--math-scale, 1.15em); }      /* KaTeX's own default (1.21em) suits Times; set --math-scale per design */
+.eq { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.eq .katex-display { margin: .6em 0; }
+
+@media (prefers-reduced-motion: reduce) { .viz-tip { transition: none; } }
