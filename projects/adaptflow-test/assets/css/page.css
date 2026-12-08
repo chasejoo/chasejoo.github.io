@@ -120,13 +120,13 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 
 /* challenges */
 .cards2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; margin-bottom: 56px; }
-/* the mark C1 / C2 with a bar on its right stands beside the first two lines only (it floats); the sentence goes on
-   below it over the full width of the box. The mark's height is a little under two lines, so the third line is free. */
-.card { display: flow-root; background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 26px 28px 28px 28px; }
-.card .card-id { float: left; box-sizing: border-box; display: flex; align-items: center; width: 68px; height: 60px; margin: 3px 22px 0 0; border-right: 2px solid rgba(125, 183, 255, .55);
+/* the mark C1 / C2, a bar on its right, the text beside the bar. Wide screens: the bar runs along the title and the
+   sentence. Phones: the bar runs along the title only, and the sentence goes below over the full width of the box. */
+.card { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 26px 28px 26px 28px; }
+.card .card-id { grid-row: 1 / span 2; box-sizing: border-box; display: flex; align-items: center; width: 68px; margin: 1px 22px 1px 0; border-right: 2px solid rgba(125, 183, 255, .55);
   font: 600 30px/1 var(--display); letter-spacing: -.02em; color: var(--accent); }
-.card h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; color: var(--on-night); text-wrap: wrap; }
-.card .card-text { margin: 0; font-size: 15px; line-height: 1.75; color: #b8bdd3; text-wrap: pretty; }
+.card h3 { grid-column: 2; margin: 0 0 10px; font-size: 21px; line-height: 1.3; color: var(--on-night); }
+.card .card-text { grid-column: 2; margin: 0; font-size: 15px; line-height: 1.75; color: #b8bdd3; text-wrap: pretty; }
 
 .fig { margin-block: 48px; }
 .fig figcaption, .tablefig figcaption { margin: 22px auto 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); max-width: 720px; }
@@ -432,8 +432,9 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   h3, .h-sub { font-size: min(24px, calc((100vw - 44px) / 15.6)); }
   .h-q { font-size: min(21px, calc((100vw - 44px) / 16.5)); }
   .card { padding: 22px 20px 22px 20px; }
-  .card .card-id { width: 50px; height: 45px; margin: 2px 16px 0 0; font-size: 23px; }
-  .card h3 { margin-bottom: 10px; font-size: 18.5px; }
+  .card .card-id { grid-row: 1; width: 50px; margin: 2px 16px 2px 0; font-size: 23px; }
+  .card h3 { margin-bottom: 0; font-size: 18.5px; }
+  .card .card-text { grid-column: 1 / -1; margin-top: 12px; }
   table.res.res-fam th.task { padding-left: .6em; }
   .pair { flex-direction: column; align-items: center; gap: 28px; }
   .pair-a { flex: none; width: 52%; }
