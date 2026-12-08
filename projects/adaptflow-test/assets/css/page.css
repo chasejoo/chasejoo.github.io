@@ -138,8 +138,6 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 .fig figcaption strong, .tablefig figcaption strong { color: var(--ink); font-weight: 600; }
 .band-night .fig figcaption { color: var(--on-night-2); }
 .band-night .fig figcaption strong { color: var(--on-night); }
-.maze-key { display: block; margin-top: 4px; }
-.maze-key svg { display: inline-block; margin-right: 9px; vertical-align: -.5px; fill: #f0364c; }
 .diag { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .maze-box { border-radius: 14px; border: 1px solid var(--night-line); overflow: hidden; background: #fff; }
 .maze { display: block; width: 100%; height: auto; }
@@ -414,10 +412,6 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
 .has-reveal .seq .ar { transition: opacity .28s ease-out, transform .42s cubic-bezier(.2, .7, .3, 1), fill 1.5s linear;
   transition-delay: calc(var(--t) * 2.2s + .35s), calc(var(--t) * 2.2s + .35s), 3.1s; }      /* the last arrow is there at 2.97 s */
 .has-reveal .seq:not(.is-in) .ar { opacity: 0; transform: scale(.15); fill: #1f3a5f; transition: none; }
-@supports selector(:has(a)) {
-  .has-reveal .fig-diag .maze-key { transition: opacity 1.5s linear 3.1s; }
-  .has-reveal .fig-diag:not(:has(.seq.is-in .hit)) .maze-key { opacity: 0; transition: none; }
-}
 /* the first screen comes in once, when the page opens */
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
