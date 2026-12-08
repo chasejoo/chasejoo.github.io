@@ -112,7 +112,9 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 .overview-text em { font-style: normal; font-weight: 600; color: var(--accent-ink); }
 .ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 20px; margin-top: clamp(32px, 4vw, 48px); }
 .ov-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 30px 32px 28px; border-radius: 18px; background: var(--tint); }
-.ov-name { margin: 0 0 14px; font: 600 clamp(22px, 2.15vw, 26px)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+/* the longer heading, "State-Anchored Goal Conditioning", is 17.41 x the font size wide and a box has 50vw - 106px of room
+   (446 px from a 1104 px window on): the size follows the room, so the heading stays on one line down to a ~910 px window */
+.ov-name { margin: 0 0 14px; font: 600 clamp(20px, calc((50vw - 106px) / 17.7), 25px)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
 .ov-what { margin: 0; padding-bottom: 20px; font-size: 16.5px; line-height: 1.62; color: #2b3040; }
 .ov-res { margin: 0; padding-top: 18px; border-top: 1px solid #d5d9e6; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
 .ov-res em { font-style: normal; }
@@ -460,6 +462,7 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .dots-head em span { display: block; }
   .ov-grid { grid-template-columns: 1fr; gap: 0; }
   .ov-card { padding: 24px 22px 22px; }
+  .ov-name { font-size: 22px; }
   .ov-card + .ov-card { margin-top: 14px; }
   .venue { font-size: 17px; padding: 9px 16px 9px 13px; }
   .h1-main { font-size: min(58px, 16.4vw); }
