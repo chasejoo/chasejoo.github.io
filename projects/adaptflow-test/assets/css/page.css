@@ -71,14 +71,12 @@ h1 { margin: 0 0 34px; font-family: var(--display); font-weight: 400; }
 .btn.is-soon:hover { background: none; border-color: rgba(255, 255, 255, .26); }
 .btn.is-soon small { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-/* the wall: ten of the 18 environments of the AdaptFlow evaluation in three columns (3, 4 and 3 tiles, centred, so the
-   middle column reaches half a tile further up and down); the wall fades into the background at its top and bottom.
-   Its width also follows the window height, so that it stays on the first screen. */
-.hero-wall { --g: 12px; position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: max(300px, min(40vw, 540px, calc((100vh - 44px) * .75))); translate: 0 -48%;
-  display: flex; align-items: center; gap: var(--g);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 21%, #000 79%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 21%, #000 79%, transparent 100%); }
-.hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--g); }
-.hero-wall img { width: 100%; aspect-ratio: 1; border-radius: 12px; background: #11152a; }
+/* beside the title: the architecture figure on a white card and, under it, one environment per task family */
+.hero-side { position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: max(300px, min(40vw, 540px)); translate: 0 -46%; display: flex; flex-direction: column; gap: 12px; }
+.hero-fig { margin: 0; padding: clamp(12px, 1.5vw, 22px) clamp(10px, 1.3vw, 18px); border-radius: 16px; background: #fff; }
+.hero-fig img { display: block; width: 100%; }
+.hero-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.hero-strip img { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #11152a; }
 
 /* ------------------------------------------------------------ bands */
 .band { padding: clamp(72px, 9vw, 124px) 0; }
@@ -217,7 +215,6 @@ table.res code { font-size: .9em; }
 .panel-viz .note { margin-top: 18px; max-width: 78ch; }
 .panel-viz .note strong { color: var(--ink); font-weight: 600; }
 .viz .key-dot { width: 10px; height: 10px; border-radius: 50%; }
-.viz .key-tick { width: 2px; height: 13px; border-radius: 1px; background: var(--viz-ink-2); }
 .viz-legend { font-size: 13px; }
 .ax { position: relative; height: 18px; font-size: 11.5px; line-height: 18px; color: var(--viz-ink-2); font-variant-numeric: tabular-nums; }
 .ax span { position: absolute; left: calc(var(--x) / var(--max) * 100%); translate: -50% 0; }
@@ -247,7 +244,7 @@ table.res code { font-size: .9em; }
 .dots-best { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-variant-numeric: tabular-nums; color: var(--viz-ink); }
 .dots-best b { flex: none; min-width: 1.7em; text-align: right; font-weight: 500; }
 .dots-best small { font-size: 11.5px; color: var(--viz-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dots-head { min-height: 22px; align-items: end; }
+.dots-head { min-height: 22px; align-items: center; margin-bottom: 2px; }      /* axis numbers and the two headers share one centre line */
 .dots-head .dots-track { height: auto; border: 0; background: none; box-shadow: none; }
 .dots-head .dots-val, .dots-head .dots-best { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--viz-ink-2); line-height: 18px; }
 .dots-head .dots-val { justify-content: flex-end; }
@@ -268,7 +265,6 @@ table.res code { font-size: .9em; }
 .bells .m-row:focus-visible { box-shadow: 0 0 0 2px var(--viz-ink); }
 .bell-track { position: relative; height: 27px; margin: 0 8px; border-right: 1px solid var(--viz-grid); background-image: linear-gradient(to right, var(--viz-axis) 1px, transparent 1px), linear-gradient(to right, var(--viz-grid) 1px, transparent 1px); background-size: 100% 100%, 25% 100%; background-repeat: no-repeat, repeat-x; }
 .bell-stem { position: absolute; top: 50%; left: calc(var(--a) / var(--max) * 100%); width: calc((var(--b) - var(--a)) / var(--max) * 100%); height: 2px; translate: 0 -50%; background: #a4abbd; }
-.tick { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 2px; height: 13px; border-radius: 1px; translate: -50% -50%; background: var(--viz-ink-2); }
 .m-row.is-avg { margin-top: 8px; padding-top: 22px; min-height: 58px; border-top: 1px solid var(--viz-axis); border-radius: 0; }
 .m-row.is-avg .m-label { font-weight: 600; color: var(--viz-ink); }
 .bell-num { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); font: 600 12.5px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--viz-ink); }
@@ -353,15 +349,24 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
    for screenshots (?static) and without the observer, so in those cases everything is simply there. */
 .has-reveal .reveal { opacity: 0; transform: translateY(44px); transition: opacity 1.2s cubic-bezier(.4, 0, .25, 1), transform 1.3s cubic-bezier(.22, .61, .36, 1); transition-delay: var(--d, 0ms); }
 .has-reveal .reveal.is-in { opacity: 1; transform: none; }
-/* inside the two matrix charts the rows follow one after another (--i: the row's index) */
-.has-reveal .reveal .m-row:not(.m-head) { opacity: 0; transform: translateX(-22px); transition: opacity .8s ease-out, transform .9s cubic-bezier(.22, .61, .36, 1); transition-delay: calc(var(--i, 0) * 55ms + 250ms); }
-.has-reveal .reveal.is-in .m-row:not(.m-head) { opacity: 1; transform: none; }
-/* the Table 2 chart is a race: when a row (class "race") is on screen, all its marks leave 0 together and run to
-   their values in the same time, so the higher a success rate the faster its mark; the numbers appear on arrival */
+/* inside the ablation chart the rows follow one after another (--i: the row's index) */
+.has-reveal .reveal .abm .m-row:not(.m-head) { opacity: 0; transform: translateX(-22px); transition: opacity .8s ease-out, transform .9s cubic-bezier(.22, .61, .36, 1); transition-delay: calc(var(--i, 0) * 55ms + 250ms); }
+.has-reveal .reveal.is-in .abm .m-row:not(.m-head) { opacity: 1; transform: none; }
+/* the Table 2 chart is a race, one task family (class "race") at a time: when the family is on screen, all its marks
+   leave 0 together and run to their values in the same time, so the higher a success rate the faster its mark;
+   the numbers appear on arrival */
 .has-reveal .race .tk, .has-reveal .race .pt { transition: left 1.9s cubic-bezier(.3, .5, .25, 1) .3s; }
 .has-reveal .race:not(.is-in) .tk, .has-reveal .race:not(.is-in) .pt { left: 0; }
 .has-reveal .race .dots-val, .has-reveal .race .dots-best { transition: opacity .6s ease-out 1.7s; }
 .has-reveal .race:not(.is-in) .dots-val, .has-reveal .race:not(.is-in) .dots-best { opacity: 0; }
+/* the SAGC chart (class "split"): in every pair the ring and the dot start on top of each other, halfway between
+   their values with the dot in front, and move apart to their places; the stem between them grows with them */
+.has-reveal .split .pt { transition: left 1.7s cubic-bezier(.3, .5, .25, 1) .45s; }
+.has-reveal .split .bell-stem { transition: left 1.7s cubic-bezier(.3, .5, .25, 1) .45s, width 1.7s cubic-bezier(.3, .5, .25, 1) .45s; }
+.has-reveal .split:not(.is-in) .pt { left: calc(var(--mid) / var(--max) * 100%); }
+.has-reveal .split:not(.is-in) .bell-stem { left: calc(var(--mid) / var(--max) * 100%); width: 0; }
+.has-reveal .split .bell-num { transition: opacity .6s ease-out 1.8s; }
+.has-reveal .split:not(.is-in) .bell-num { opacity: 0; }
 /* the first screen comes in once, when the page opens */
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -370,7 +375,7 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
 .has-reveal .hero-text > :nth-child(3) { animation-delay: .24s; }
 .has-reveal .hero-text > :nth-child(4) { animation-delay: .3s; }
 .has-reveal .hero-text > :nth-child(5) { animation-delay: .42s; }
-.has-reveal .hero-wall { animation: fade-in 1.8s ease-out .25s both; }
+.has-reveal .hero-side { animation: fade-in 1.8s ease-out .25s both; }
 
 /* ------------------------------------------------------------ smaller screens */
 @media (max-width: 1000px) {
@@ -384,13 +389,11 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-in { order: 1; padding: 112px 22px 36px; }
   .hero-text { max-width: none; }
-  /* the wall becomes two rows of five, set like bricks, that run off both sides of the screen and fade there
-     (--m: a tile's place when the rows are filled column by column; --r: 0 upper row, 1 lower row) */
-  .hero-wall { --g: 8px; order: 2; position: static; translate: none; width: auto; margin: 0 -18vw 46px;
-    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: minmax(0, 1fr);
-    -webkit-mask-image: linear-gradient(90deg, transparent 14.5%, #000 32%, #000 68%, transparent 85.5%); mask-image: linear-gradient(90deg, transparent 14.5%, #000 32%, #000 68%, transparent 85.5%); }
-  .hero-col { display: contents; }
-  .hero-wall img { order: var(--m); border-radius: 8px; translate: calc((var(--r) - .5) * (50% + var(--g) / 2)) 0; }
+  /* the figure takes the full width; the strip of environments runs off both sides of the screen and fades there */
+  .hero-side { order: 2; position: static; translate: none; width: auto; margin: 0 22px 46px; gap: 10px; }
+  .hero-strip { margin: 0 calc(-22px - 9vw); gap: 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 23%, #000 77%, transparent 92%); mask-image: linear-gradient(90deg, transparent 8%, #000 23%, #000 77%, transparent 92%); }
+  .hero-strip img { border-radius: 8px; }
   .top-in, .wrap, .foot-in { padding-inline: 22px; }
   .rollouts-row { flex-wrap: wrap; gap: 22px 12px; }
   .rollouts-row + .rollouts-row { margin-top: 22px; }
@@ -416,6 +419,9 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .env code { font-size: 10px; }
   .viz { --viz-bar: 16px; }
   .panel-viz { padding-inline: 12px; }
+  .viz-dots .viz-legend { flex-wrap: nowrap; white-space: nowrap; gap: 0 clamp(6px, 2.6vw, 14px); font-size: clamp(9.5px, 3.05vw, 12px); }
+  .viz-dots .viz-legend span { gap: clamp(3px, 1.1vw, 5px); }
+  .viz-dots .viz-legend .key-tk { margin: 0 2px; }
   .dots { --lab: 104px; --valw: 44px; --bestw: 40px; font-size: 12.5px; }
   .dots-row { column-gap: 6px; }
   .dots-label { padding-left: 2px; }
