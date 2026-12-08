@@ -71,11 +71,11 @@ h1 { margin: 0 0 34px; font-family: var(--display); font-weight: 400; }
 .btn.is-soon:hover { background: none; border-color: rgba(255, 255, 255, .26); }
 .btn.is-soon small { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-/* the wall: every OGBench task of the paper once, one family per row */
-.hero-wall { position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: min(40vw, 540px); translate: 0 -46%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 84%, transparent 100%); }
+/* the wall: the 18 environments of the AdaptFlow evaluation, one column per task family (4, 5, 5 and 4 tiles);
+   its width also follows the window height, so that all five rows stay on the first screen */
+.hero-wall { position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: min(40vw, 540px, calc((100vh - 176px) * .8 + 36px)); min-width: 300px; translate: 0 -46%; display: flex; align-items: center; gap: 12px; }
+.hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .hero-wall img { width: 100%; aspect-ratio: 1; border-radius: 12px; background: #11152a; }
-.hero-wall img:nth-child(4n+2), .hero-wall img:nth-child(4n+4) { translate: 0 -34px; }
 
 /* ------------------------------------------------------------ bands */
 .band { padding: clamp(72px, 9vw, 124px) 0; }
@@ -312,6 +312,9 @@ table.res.res-fam tbody tr:last-child > * { border-bottom-color: transparent; }
 table.res.res-fam th.task { padding-left: 1.5em; }
 table.res.res-fam thead th.task { padding-left: .6em; }
 table.res.res-small { min-width: 540px; }
+table.res-sagc td.is-hl:nth-of-type(-n+3) { background: #f9efef; }                          /* TRA */
+table.res-sagc td.is-hl:nth-of-type(n+4):nth-of-type(-n+5) { background: #e8f7f0; }      /* BYOL-gamma */
+table.res-sagc td.is-hl:nth-of-type(n+6) { background: #e8e8f7; }                          /* Dual */
 table.res td.is-text { color: var(--tbl-ink-2); }
 table.res tr.sub th { font-weight: 500; color: var(--tbl-ink-2); }
 table.res tr.avg td .v { font-weight: 500; }                 /* in the Average row, too, bold marks only the best */
@@ -366,9 +369,9 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-in { order: 1; padding: 112px 22px 36px; }
   .hero-text { max-width: none; }
-  .hero-wall { order: 2; position: static; translate: none; width: auto; margin: 0 22px 44px; grid-template-columns: repeat(5, 1fr); gap: 8px; -webkit-mask-image: none; mask-image: none; }
+  .hero-wall { order: 2; position: static; translate: none; width: auto; min-width: 0; margin: 0 22px 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .hero-col { display: contents; }
   .hero-wall img { border-radius: 8px; }
-  .hero-wall img:nth-child(n) { translate: none; }
   .top-in, .wrap, .foot-in { padding-inline: 22px; }
   .rollouts-row { flex-wrap: wrap; gap: 22px 12px; }
   .rollouts-row + .rollouts-row { margin-top: 22px; }
