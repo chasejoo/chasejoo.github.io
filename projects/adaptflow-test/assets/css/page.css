@@ -120,11 +120,13 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 
 /* challenges */
 .cards2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; margin-bottom: 56px; }
-.card { display: grid; grid-template-columns: 92px minmax(0, 1fr); background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 28px 32px 28px 0; }
-.card .card-id { margin: 0; align-self: center; text-align: center; font: 600 30px/1 var(--display); letter-spacing: -.02em; color: var(--accent); }
-.card-body { padding: 3px 0 4px 28px; border-left: 2px solid rgba(125, 183, 255, .55); }
-.card h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; color: var(--on-night); }
-.card p { margin: 0; font-size: 15.5px; line-height: 1.7; color: #b8bdd3; text-wrap: balance; }
+/* the mark C1 / C2 with a bar on its right stands beside the first two lines only (it floats); the sentence goes on
+   below it over the full width of the box. The mark's height is a little under two lines, so the third line is free. */
+.card { display: flow-root; background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 26px 28px 28px 28px; }
+.card .card-id { float: left; box-sizing: border-box; display: flex; align-items: center; width: 68px; height: 60px; margin: 3px 22px 0 0; border-right: 2px solid rgba(125, 183, 255, .55);
+  font: 600 30px/1 var(--display); letter-spacing: -.02em; color: var(--accent); }
+.card h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; color: var(--on-night); text-wrap: wrap; }
+.card .card-text { margin: 0; font-size: 15px; line-height: 1.75; color: #b8bdd3; text-wrap: pretty; }
 
 .fig { margin-block: 48px; }
 .fig figcaption, .tablefig figcaption { margin: 22px auto 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); max-width: 720px; }
@@ -379,8 +381,8 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
 /* a maze panel (class "seq") starts with the goal alone; once it is on screen its arrows are drawn one after another,
    the farthest from the goal first (--t: 0..1), each growing out of its state; when all are there, the arrows that head
    into a wall turn red step by step */
-.has-reveal .seq .ar { transition: opacity .28s ease-out, transform .42s cubic-bezier(.2, .7, .3, 1), fill 1.6s ease-in;
-  transition-delay: calc(var(--t) * 2.2s + .35s), calc(var(--t) * 2.2s + .35s), 3.3s; }
+.has-reveal .seq .ar { transition: opacity .28s ease-out, transform .42s cubic-bezier(.2, .7, .3, 1), fill 1.5s linear;
+  transition-delay: calc(var(--t) * 2.2s + .35s), calc(var(--t) * 2.2s + .35s), 3.1s; }      /* the last arrow is there at 2.97 s */
 .has-reveal .seq:not(.is-in) .ar { opacity: 0; transform: scale(.15); fill: #1f3a5f; transition: none; }
 /* the first screen comes in once, when the page opens */
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -429,11 +431,9 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   h2 { font-size: min(30px, calc((100vw - 44px) / 13.6)); }
   h3, .h-sub { font-size: min(24px, calc((100vw - 44px) / 15.6)); }
   .h-q { font-size: min(21px, calc((100vw - 44px) / 16.5)); }
-  .card { grid-template-columns: 62px minmax(0, 1fr); padding: 24px 20px 24px 0; }
-  .card .card-id { align-self: start; padding-top: 3px; font-size: 23px; }
-  .card-body { padding-left: 18px; }
-  .card h3 { font-size: 18.5px; }
-  .card p { text-wrap: wrap; }
+  .card { padding: 22px 20px 22px 20px; }
+  .card .card-id { width: 50px; height: 45px; margin: 2px 16px 0 0; font-size: 23px; }
+  .card h3 { margin-bottom: 10px; font-size: 18.5px; }
   table.res.res-fam th.task { padding-left: .6em; }
   .pair { flex-direction: column; align-items: center; gap: 28px; }
   .pair-a { flex: none; width: 52%; }
