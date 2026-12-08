@@ -105,7 +105,7 @@
           if (whole || en.boundingClientRect.bottom < 0) { en.target.classList.add("is-in"); io3.unobserve(en.target); }
         });
       }, { rootMargin: "0px 0px -6% 0px", threshold: steps });
-      doc.querySelectorAll(".race, .split, .seq").forEach(function (el) { io3.observe(el); });
+      doc.querySelectorAll(".race, .split, .seq, .grow").forEach(function (el) { io3.observe(el); });
     }
 
     // --- header that changes once the page is scrolled: <header data-sticky>

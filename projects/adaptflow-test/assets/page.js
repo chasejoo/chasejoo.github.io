@@ -77,4 +77,23 @@
       el.addEventListener("blur", function () { tip.classList.remove("is-on"); });
     });
   });
+
+  // --- the objectives of the training steps: a formula wider than its box gets a smaller font, down to 10.5px
+  //     (below that it stays as it is and can be scrolled sideways)
+  var eqs = [].slice.call(doc.querySelectorAll(".steps-eq .eq"));
+  function fitEq() {
+    eqs.forEach(function (el) {
+      el.style.fontSize = "";
+      var have = el.clientWidth, need = el.scrollWidth;
+      if (!have || need <= have) return;                       // not displayed at this screen width, or it fits
+      var f = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.max(10.5, Math.floor(f * (have - 1) / need * 20) / 20) + "px";
+    });
+  }
+  if (eqs.length) {
+    doc.addEventListener("DOMContentLoaded", fitEq);           // after shared.js has rendered the math
+    addEventListener("load", fitEq); addEventListener("resize", fitEq);
+    if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(fitEq); }
+    fitEq();
+  }
 })();
