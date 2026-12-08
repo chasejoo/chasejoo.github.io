@@ -14,6 +14,7 @@
   --ink-2: #4f556b;
   --line: #e1e4ee;
   --accent: #7db7ff;          /* on night */
+  --maze-hit: #d3122b;        /* maze arrows that head into a wall */
   --accent-ink: #1f5fc8;      /* on white / tint */
   --display: "Sora", "Inter", system-ui, sans-serif;
   --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -71,11 +72,16 @@ h1 { margin: 0 0 34px; font-family: var(--display); font-weight: 400; }
 .btn.is-soon:hover { background: none; border-color: rgba(255, 255, 255, .26); }
 .btn.is-soon small { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-/* beside the title: the architecture figure on a white card and, under it, one environment per task family */
-.hero-side { position: absolute; z-index: 1; top: 50%; right: max(28px, calc(50vw - 616px + 32px)); width: max(300px, min(40vw, 540px)); translate: 0 -46%; display: flex; flex-direction: column; gap: 12px; }
+/* beside the title: the architecture figure on a white card and, under it, a strip of environments: six under the
+   card (one per task family) and one more on each side that fades into the background */
+.hero-side { --r: max(28px, calc(50vw - 616px + 32px)); position: absolute; z-index: 1; top: 50%; right: var(--r); width: max(300px, min(40vw, 540px)); translate: 0 -46%; display: flex; flex-direction: column; gap: 12px; }
 .hero-fig { margin: 0; padding: clamp(12px, 1.5vw, 22px) clamp(10px, 1.3vw, 18px); border-radius: 16px; background: #fff; }
 .hero-fig img { display: block; width: 100%; }
-.hero-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.hero-strip { --g: 10px; --t: calc((100% - 5 * var(--g)) / 6); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--g); margin-inline: calc(-1 * (var(--t) + var(--g)));
+  /* the fade ends at the strip's ends; on the right it ends at the edge of the window when the window is nearer than that
+     (--r: the room right of the card; in the gradient 100% is the strip's width, so a tile is (100% - 7 gaps) / 8) */
+  --fade: linear-gradient(90deg, transparent 1%, #000 12.5%, #000 87.5%, transparent calc(99% - max(0px, (100% - 7 * var(--g)) / 8 + var(--g) - var(--r))));
+  -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 .hero-strip img { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #11152a; }
 
 /* ------------------------------------------------------------ bands */
@@ -106,19 +112,19 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 .overview-text em { font-style: normal; font-weight: 600; color: var(--accent-ink); }
 .ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 20px; margin-top: clamp(32px, 4vw, 48px); }
 .ov-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 30px 32px 28px; border-radius: 18px; background: var(--tint); }
-.ov-name { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 600 clamp(25px, 2.5vw, 31px)/1.15 var(--display); letter-spacing: -.022em; color: var(--ink); }
-.ov-name span { font: 500 14.5px/1.3 var(--text); letter-spacing: 0; color: var(--ink-2); }
+.ov-name { margin: 0 0 14px; font: 600 clamp(22px, 2.15vw, 26px)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
 .ov-what { margin: 0; padding-bottom: 20px; font-size: 16.5px; line-height: 1.62; color: #2b3040; }
 .ov-res { margin: 0; padding-top: 18px; border-top: 1px solid #d5d9e6; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
 .ov-res em { font-style: normal; }
 .ov-tag { display: block; margin-bottom: 7px; font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
 
 /* challenges */
-.cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 44px; margin-bottom: 56px; }
-.card { background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 30px 30px 32px; }
-.card-id { display: inline-block; margin: 0 0 18px; padding: 6px 10px; border: 1px solid rgba(125, 183, 255, .45); border-radius: 7px; font: 500 13px/1 var(--mono); color: var(--accent); }
+.cards2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; margin-bottom: 56px; }
+.card { display: grid; grid-template-columns: 92px minmax(0, 1fr); background: var(--night-2); border: 1px solid var(--night-line); border-radius: 18px; padding: 28px 32px 28px 0; }
+.card .card-id { margin: 0; align-self: center; text-align: center; font: 600 30px/1 var(--display); letter-spacing: -.02em; color: var(--accent); }
+.card-body { padding: 3px 0 4px 28px; border-left: 2px solid rgba(125, 183, 255, .55); }
 .card h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; color: var(--on-night); }
-.card p { margin: 0; font-size: 15.5px; line-height: 1.7; color: #b8bdd3; }
+.card p { margin: 0; font-size: 15.5px; line-height: 1.7; color: #b8bdd3; text-wrap: balance; }
 
 .fig { margin-block: 48px; }
 .fig figcaption, .tablefig figcaption { margin: 22px auto 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); max-width: 720px; }
@@ -126,7 +132,10 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 .band-night .fig figcaption { color: var(--on-night-2); }
 .band-night .fig figcaption strong { color: var(--on-night); }
 .diag { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.diag-panel img { width: 100%; border-radius: 14px; border: 1px solid var(--night-line); }
+.maze-box { border-radius: 14px; border: 1px solid var(--night-line); overflow: hidden; background: #fff; }
+.maze { display: block; width: 100%; height: auto; }
+.maze .ar { fill: #1f3a5f; }
+.maze .ar.hit { fill: var(--maze-hit); }
 .diag-label, .pair-label { margin: 14px 0 0; font-size: 14.5px; font-weight: 500; line-height: 1.4; text-align: center; }
 .diag-label .tag, .pair-label .tag { font-family: var(--mono); font-size: .9em; color: var(--accent); margin-right: 4px; }
 .pair-label { color: var(--ink); }
@@ -150,7 +159,7 @@ h3 { margin: 2.2em 0 .7em; font: 600 24px/1.25 var(--display); letter-spacing: -
 /* AdaptFlow */
 .fig-card img { width: 100%; background: #fff; padding: clamp(16px, 3.4vw, 40px); border: 1px solid var(--line); border-radius: 20px; }
 .steps { list-style: none; padding: 0; margin-block: 34px 0; }
-.steps li { display: grid; grid-template-columns: 56px minmax(0, 280px) minmax(0, 1fr); gap: 0 28px; padding: 28px 0; border-top: 1px solid #d5d9e6; }
+.steps li { display: grid; grid-template-columns: 56px minmax(0, 280px) minmax(0, 1fr); gap: 0 24px; padding: 28px 0; border-top: 1px solid #d5d9e6; }
 .steps li:last-child { border-bottom: 1px solid #d5d9e6; }
 .steps-n { font: 500 15px/1.6 var(--mono); color: var(--accent-ink); }
 .steps h4 { margin: 0; font: 600 19px/1.35 var(--display); letter-spacing: -.01em; }
@@ -367,6 +376,12 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
 .has-reveal .split:not(.is-in) .bell-stem { left: calc(var(--mid) / var(--max) * 100%); width: 0; }
 .has-reveal .split .bell-num { transition: opacity .6s ease-out 1.8s; }
 .has-reveal .split:not(.is-in) .bell-num { opacity: 0; }
+/* a maze panel (class "seq") starts with the goal alone; once it is on screen its arrows are drawn one after another,
+   the farthest from the goal first (--t: 0..1), each growing out of its state; when all are there, the arrows that head
+   into a wall turn red step by step */
+.has-reveal .seq .ar { transition: opacity .28s ease-out, transform .42s cubic-bezier(.2, .7, .3, 1), fill 1.6s ease-in;
+  transition-delay: calc(var(--t) * 2.2s + .35s), calc(var(--t) * 2.2s + .35s), 3.3s; }
+.has-reveal .seq:not(.is-in) .ar { opacity: 0; transform: scale(.15); fill: #1f3a5f; transition: none; }
 /* the first screen comes in once, when the page opens */
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -391,8 +406,8 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .hero-text { max-width: none; }
   /* the figure takes the full width; the strip of environments runs off both sides of the screen and fades there */
   .hero-side { order: 2; position: static; translate: none; width: auto; margin: 0 22px 46px; gap: 10px; }
-  .hero-strip { margin: 0 calc(-22px - 9vw); gap: 8px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 23%, #000 77%, transparent 92%); mask-image: linear-gradient(90deg, transparent 8%, #000 23%, #000 77%, transparent 92%); }
+  .hero-strip { --g: 8px; margin: 0 calc(-22px - 26vw);
+    -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 31%, #000 69%, transparent 82%); mask-image: linear-gradient(90deg, transparent 18%, #000 31%, #000 69%, transparent 82%); }
   .hero-strip img { border-radius: 8px; }
   .top-in, .wrap, .foot-in { padding-inline: 22px; }
   .rollouts-row { flex-wrap: wrap; gap: 22px 12px; }
@@ -402,8 +417,7 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .panel-viz { padding: 16px 16px 18px; }
   .panel-viz .viz-title { margin: 10px 0 12px; min-height: 0; }
   .vt-tabs { justify-content: flex-start; }
-  .cards2 { grid-template-columns: 1fr; }
-  .steps li { grid-template-columns: 40px minmax(0, 1fr); gap: 6px 14px; }
+  .steps li { grid-template-columns: 46px minmax(0, 1fr); gap: 6px 12px; }
   .steps p { grid-column: 2; }
   .panel { padding: 20px 16px 14px; }
   .formula { padding: 22px 20px 16px; }
@@ -411,6 +425,16 @@ table.res tr.avg td.is-best .v { font-weight: 750; }
   .bib pre { padding: 58px 20px 22px; }
 }
 @media (max-width: 620px) {
+  /* section headings shrink with the screen so that "effective goal conditioning" stays on one line (its width is 13.24 x the font size) */
+  h2 { font-size: min(30px, calc((100vw - 44px) / 13.6)); }
+  h3, .h-sub { font-size: min(24px, calc((100vw - 44px) / 15.6)); }
+  .h-q { font-size: min(21px, calc((100vw - 44px) / 16.5)); }
+  .card { grid-template-columns: 62px minmax(0, 1fr); padding: 24px 20px 24px 0; }
+  .card .card-id { align-self: start; padding-top: 3px; font-size: 23px; }
+  .card-body { padding-left: 18px; }
+  .card h3 { font-size: 18.5px; }
+  .card p { text-wrap: wrap; }
+  table.res.res-fam th.task { padding-left: .6em; }
   .pair { flex-direction: column; align-items: center; gap: 28px; }
   .pair-a { flex: none; width: 52%; }
   .pair-b { flex: none; width: 100%; }

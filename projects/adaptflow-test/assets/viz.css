@@ -64,6 +64,7 @@ table.res {
 }
 table.res th, table.res td { padding: .46em .6em; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--tbl-rule); }
 table.res thead th { font-weight: 600; font-size: .92em; color: var(--tbl-ink); border-bottom: 1px solid var(--tbl-rule-strong); vertical-align: bottom; }
+table.res thead th[rowspan] { vertical-align: middle; }      /* a header cell over two header rows sits at their middle */
 table.res thead tr:first-child th[colspan] { border-bottom: 1px solid var(--tbl-rule); }
 table.res th.task { text-align: left; font-weight: 400; }
 table.res thead th.task { font-weight: 600; }

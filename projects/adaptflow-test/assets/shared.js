@@ -97,15 +97,15 @@
         });
       }, { threshold: steps });
       rev.forEach(function (el) { io2.observe(el); });
-      // chart groups (class "race": a task family of the Table 2 chart; class "split": the SAGC chart) start as a
-      // whole, once nearly all of the group is on screen (or, for a group taller than that, 60% of the window)
+      // groups that start as a whole (class "race": a task family of the Table 2 chart; class "split": the SAGC chart;
+      // class "seq": a maze panel), once nearly all of the group is on screen (or, for a group taller than that, 60% of the window)
       var io3 = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           var whole = en.isIntersecting && (en.intersectionRatio >= 0.9 || en.intersectionRect.height >= innerHeight * 0.6);
           if (whole || en.boundingClientRect.bottom < 0) { en.target.classList.add("is-in"); io3.unobserve(en.target); }
         });
       }, { rootMargin: "0px 0px -6% 0px", threshold: steps });
-      doc.querySelectorAll(".race, .split").forEach(function (el) { io3.observe(el); });
+      doc.querySelectorAll(".race, .split, .seq").forEach(function (el) { io3.observe(el); });
     }
 
     // --- header that changes once the page is scrolled: <header data-sticky>
