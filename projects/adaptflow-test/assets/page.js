@@ -44,6 +44,9 @@
     // (checks only) ?pane=table opens every table view
     if (/[?&]pane=table\b/.test(location.search)) { doc.querySelectorAll('[data-vt][data-pane="table"]').forEach(function (b) { b.click(); }); }
 
+    // (checks only) ?qa=open opens every question of the Discussion
+    if (/[?&]qa=open\b/.test(location.search)) { doc.querySelectorAll(".qa details").forEach(function (d) { d.open = true; }); }
+
     // --- list tooltip: data-tip='{"t": title, "r": [[name, value, isOurs], ...]}'
     var tip = doc.createElement("div"); tip.className = "viz-tip is-list"; tip.setAttribute("role", "status"); doc.body.appendChild(tip);
     function fill(el) {
